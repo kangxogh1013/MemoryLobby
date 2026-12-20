@@ -6,8 +6,32 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Project/Scenes/Title.unity
+    guid: d10eb8e341b199d4c8d2baed923cb742
+  - enabled: 1
+    path: Assets/_Project/Scenes/Lobby.unity
+    guid: d39d2410ce3e47e4e9630b175b52691c
+  - enabled: 1
+    path: Assets/_Project/Scenes/D1_Egg.unity
+    guid: 07b763d5b5d4ec8428f855709b1c34f4
+  - enabled: 1
+    path: Assets/_Project/Scenes/D2_Tower.unity
+    guid: 46fa32ff0afd8bd4980ef69e0f690361
+  - enabled: 1
+    path: Assets/_Project/Scenes/D3_Mine.unity
+    guid: 53a623c3ea62afc489d0bc36dbe39bca
+  - enabled: 1
+    path: Assets/_Project/Scenes/D4_Defense.unity
+    guid: cfbd45fb79dee6a49b821d43663b2ec5
+  - enabled: 1
+    path: Assets/_Project/Scenes/D5_Horror.unity
+    guid: d9e9eb00c4f596643a050318bbc6429b
+  - enabled: 1
+    path: Assets/_Project/Scenes/D6_Puzzle.unity
+    guid: 4140399a863512a419353065766c9e7f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Ending.unity
+    guid: 6af3c93d6bb8afc448cfb6ca9d701f5a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

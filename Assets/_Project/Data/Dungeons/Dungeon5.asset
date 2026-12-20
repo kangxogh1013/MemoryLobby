@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a55fef02ec44554d8664c5f3dbde15f, type: 3}
+  m_Name: Dungeon5
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.DungeonData
+  number: 5
+  displayName: "\uB9C8\uC9C0\uB9C9 \uBC24\uC758 \uAE30\uC5B5"
+  goalText: "\uC7A5\uCE58\uC2E4\uC5D0 \uB3C4\uB2EC\uD558\uB77C"
+  sceneName: D5_Horror
+  themeColor: {r: 0.7, g: 0.15, b: 0.2, a: 1}
+  truthArtifact: {fileID: 11400000, guid: 42dfa891fa6738544b5fabecf97d62f6, type: 2}
+  coverArtifact: {fileID: 11400000, guid: 59e96944c9cfbca4ca06e0b45d5a7b57, type: 2}
+  recordLineTruth: "\uAD6C\uC5ED 5 \uAC1C\uBC29 - \uC790\uBC31 \uC784\uACC4\uCE58
+    \uADFC\uC811"
+  recordLineCover: "\uAD6C\uC5ED 5 \uAC1C\uBC29 - \uD53C\uD5D8\uC790 \uC800\uD56D
+    \uAC10\uC9C0"

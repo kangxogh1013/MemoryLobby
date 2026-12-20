@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a55fef02ec44554d8664c5f3dbde15f, type: 3}
+  m_Name: Dungeon3
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.DungeonData
+  number: 3
+  displayName: "\uC5B4\uB460\uC758 \uAE30\uC5B5"
+  goalText: "\uBB34\uB108\uC9C4 \uAC31\uB3C4\uC5D0\uC11C \uD0C8\uCD9C\uD558\uB77C"
+  sceneName: D3_Mine
+  themeColor: {r: 0.65, g: 0.45, b: 0.3, a: 1}
+  truthArtifact: {fileID: 11400000, guid: 1e1ecfa16cbfb8848b721ed7bab93993, type: 2}
+  coverArtifact: {fileID: 11400000, guid: 50ce8506bff0d45469a3a9004c54bac5, type: 2}
+  recordLineTruth: "\uAD6C\uC5ED 3 \uAC1C\uBC29 - \uD53C\uD5D8\uC790 \uBC18\uC751
+    \uC774\uC0C1"
+  recordLineCover: "\uAD6C\uC5ED 3 \uAC1C\uBC29 - ---------"

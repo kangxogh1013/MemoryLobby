@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be48d2695ed2ec142a07a09a24270eb4, type: 3}
+  m_Name: d2_cover
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.ArtifactData
+  id: d2_cover
+  dungeon: 2
+  type: 1
+  displayName: "\uC724\uB9AC \uC2EC\uC0AC\uAD00\uC758 \uC11C\uBA85"
+  description: "\uC2EC\uC0AC\uAD00\uC758 \uC774\uB984\uC73C\uB85C \uB41C \uC11C\uBA85.
+    \uCC45\uC784\uC740 \uADF8\uB4E4\uC5D0\uAC8C \uC788\uB2E4. \uC544\uBB34\uB3C4
+    \uBAB0\uB77C\uC57C \uD558\uB294 \uAC83."
+  flashback: "\uCE58\uC6CC\uC57C \uD574.\n\uADF8\uB4E4\uC774 \uD5C8\uB77D\uD55C \uAC70\uC57C."
+  color: {r: 0.85, g: 0.2, b: 0.2, a: 1}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be48d2695ed2ec142a07a09a24270eb4, type: 3}
+  m_Name: d3_cover
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.ArtifactData
+  id: d3_cover
+  dungeon: 3
+  type: 1
+  displayName: "\uAE68\uB057\uC774 \uB2E6\uC778 \uACE1\uAD2D\uC774"
+  description: "\uBB3C\uC5D0 \uC53B\uACA8 \uC544\uBB34 \uD754\uC801\uB3C4 \uB0A8\uC9C0
+    \uC54A\uC740 \uACE1\uAD2D\uC774. \uC544\uBB34\uB3C4 \uBAB0\uB77C\uC57C \uD558\uB294
+    \uAC83."
+  flashback: "\uCE58\uC6CC\uC57C \uD574.\n\uADF8\uB0E5 \uC0AC\uACE0\uC600\uC5B4."
+  color: {r: 0.85, g: 0.2, b: 0.2, a: 1}

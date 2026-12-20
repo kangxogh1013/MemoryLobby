@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a55fef02ec44554d8664c5f3dbde15f, type: 3}
+  m_Name: Dungeon2
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.DungeonData
+  number: 2
+  displayName: "\uC815\uC0C1\uC758 \uAE30\uC5B5"
+  goalText: "15\uCE35\uAE4C\uC9C0 \uC62C\uB77C\uB77C"
+  sceneName: D2_Tower
+  themeColor: {r: 1, g: 0.55, b: 0.25, a: 1}
+  truthArtifact: {fileID: 11400000, guid: ec195a849550e2e4e9717538ac1e550a, type: 2}
+  coverArtifact: {fileID: 11400000, guid: fcab37cbfd801a4429e2ef32e93c2a1b, type: 2}
+  recordLineTruth: "\uAD6C\uC5ED 2 \uAC1C\uBC29 - \uC815\uC0C1\uC758 \uAE30\uC5B5.
+    \uC2B9\uC778 \uAE30\uB85D \uBD88\uC77C\uCE58"
+  recordLineCover: "\uAD6C\uC5ED 2 \uAC1C\uBC29 - \uC815\uC0C1\uC758 \uAE30\uC5B5"

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be48d2695ed2ec142a07a09a24270eb4, type: 3}
+  m_Name: d5_truth
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.ArtifactData
+  id: d5_truth
+  dungeon: 5
+  type: 0
+  displayName: "\uAE30\uC5B5 \uC0AD\uC81C \uAE30\uB85D"
+  description: "LOBBY \uC7A5\uCE58\uC758 \uC0AC\uC6A9 \uAE30\uB85D. \uC0AD\uC81C
+    \uC694\uCCAD\uC790: \uBCF8\uC778. \uC78A\uC73C\uBA74 \uC548 \uB418\uB294 \uAC83."
+  flashback: "\uB0B4\uAC00 \uC9C0\uC6E0\uB2E4.\n\uB0B4 \uC190\uC73C\uB85C."
+  color: {r: 0.9, g: 0.92, b: 1, a: 1}

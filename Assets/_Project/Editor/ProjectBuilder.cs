@@ -70,6 +70,17 @@ namespace MemoryLobby.EditorTools
         [MenuItem("LOBBY/테스트/던전 1~5 클리어 + 방해 유물", priority = 102)]
         public static void TestAllCover() => TestSetAll(ArtifactType.Cover);
 
+        [MenuItem("LOBBY/테스트/쪽지 15장 모두 획득 (편지 장면 테스트)", priority = 104)]
+        public static void TestAllNotes()
+        {
+            GameSaveData data = SaveSystem.LoadGame(0);
+            data.openingSeen = true;
+            for (int i = 0; i < GameSaveData.NoteCount; i++) data.notesFound[i] = true;
+            data.letterRead = false;
+            SaveSystem.SaveGame(0, data);
+            Debug.Log("[LOBBY] 슬롯 0: 쪽지 15장 획득, 편지 미열람. 던전 6 최종 방에서 편지 장면이 나옵니다.");
+        }
+
         [MenuItem("LOBBY/테스트/저장 폴더 열기", priority = 103)]
         public static void OpenSaveFolder() => EditorUtility.RevealInFinder(Application.persistentDataPath);
 
@@ -164,46 +175,49 @@ namespace MemoryLobby.EditorTools
             EndingSequence end1 = Ending("Ending_1_Confession", "엔딩 1 - 자백", new List<EndingLine>
             {
                 new EndingLine("", "[일러스트] 무너지는 갱도.\n쓰러진 민이 마지막 힘으로 나를 밀쳐 낸다.", 5f),
-                new EndingLine("민 (음성 기록)", "내일 이 자료를 넘길 거야.", 3f),
-                new EndingLine("민 (음성 기록)", "그 전에 오늘 밤 너한테 먼저 갈게.", 3f),
-                new EndingLine("민 (음성 기록)", "네가 직접 말하면 나도 옆에 서 있을게.", 3.5f),
-                new EndingLine("민 (음성 기록)", "같이 책임지자. 우리 둘이 시작한 거니까.", 3.5f),
-                new EndingLine("민 (음성 기록)", "그러니까 도망치지 마.", 3.5f),
+                new EndingLine("한민 (음성 기록)", "내일 이 자료를 넘길 거야.", 3f),
+                new EndingLine("한민 (음성 기록)", "그 전에 오늘 밤 너한테 먼저 갈게.", 3f),
+                new EndingLine("한민 (음성 기록)", "네가 직접 말하면 나도 옆에 서 있을게.", 3.5f),
+                new EndingLine("한민 (음성 기록)", "같이 책임지자. 우리 둘이 시작한 거니까.", 3.5f),
+                new EndingLine("한민 (음성 기록)", "그러니까 도망치지 마.", 3.5f),
                 new EndingLine("", "흰 방. 벽이 모두 유리로 바뀐다.\n유리 너머에 민서가 서 있다.", 4f),
-                new EndingLine("민서", "이제 다 기억하지?", 3f),
-                new EndingLine("플레이어", "...", 2f),
-                new EndingLine("플레이어", "민은 그날 밤 저를 도우러 왔어요.", 3.5f),
-                new EndingLine("플레이어", "그런데 저는 그걸 듣지도 않고.", 3.5f),
-                new EndingLine("플레이어", "제가 죽였습니다.", 4f),
-                new EndingLine("플레이어", "피험자들 기억을 되돌리는 방법도 전부 말할게요.", 4f),
-                new EndingLine("민서", "...왜 이제야.", 3f),
-                new EndingLine("플레이어", "이번엔 끝까지 들었으니까요.", 4f),
-                new EndingLine("", "[기록지] 진술 완료 - 재시도 종료", 3.5f),
+                new EndingLine("한민서", "이제 다 기억하지?", 3f),
+                new EndingLine("진우", "...", 2f),
+                new EndingLine("진우", "민은 그날 밤 저를 도우러 왔어요.", 3.5f),
+                new EndingLine("진우", "그런데 저는 그걸 듣지도 않고.", 3.5f),
+                new EndingLine("진우", "제가 죽였습니다.", 4f),
+                new EndingLine("진우", "피험자들 기억을 되돌리는 방법도 전부 말할게요.", 4f),
+                new EndingLine("한민서", "...왜 이제야.", 3f),
+                new EndingLine("진우", "이번엔 끝까지 들었으니까요.", 4f),
+                new EndingLine("진우", "민이 남긴 편지도... 끝까지 읽었어요.", 3.5f, false, true),
+                new EndingLine("", "[기록지] 이름: 진우 - 진술 완료 - 재시도 종료", 3.5f),
                 new EndingLine("", "[일러스트] 피험자 01, 02, 03...\n번호 대신 이름을 되찾는다.", 5f, true),
                 new EndingLine("", "[일러스트] 수갑을 찬 채\n처음으로 민의 사진을 똑바로 바라본다.", 6f),
             }, "기억 로비\n\n엔딩 1 - 자백", false);
 
             EndingSequence end2 = Ending("Ending_2_Cover", "엔딩 2 - 은폐", new List<EndingLine>
             {
-                new EndingLine("민 (음성 기록)", "내일 이 자...", 1.5f),
+                new EndingLine("한민 (음성 기록)", "내일 이 자...", 1.5f),
                 new EndingLine("", "(재생이 중단되었다)", 2.5f),
-                new EndingLine("민서", "이제 다 기억하지? 말해.", 3f),
-                new EndingLine("플레이어", "...", 2f),
-                new EndingLine("플레이어", "기억나요. 민은 붕괴 사고로 죽었어요.", 3.5f),
-                new EndingLine("플레이어", "저는 끝까지 구하려고 했어요.", 3.5f),
-                new EndingLine("", "[기록지] 진술 일치율 31% - 장치 기록 손상 - 증거 효력 없음", 4f),
+                new EndingLine("한민서", "이제 다 기억하지? 말해.", 3f),
+                new EndingLine("진우", "...", 2f),
+                new EndingLine("진우", "기억나요. 민은 붕괴 사고로 죽었어요.", 3.5f),
+                new EndingLine("진우", "저는 끝까지 구하려고 했어요.", 3.5f),
+                new EndingLine("", "[기록지] 이름: 판독 불가 - 진술 일치율 31% - 장치 기록 손상 - 증거 효력 없음", 4f),
                 new EndingLine("", "[일러스트] 법정.", 2.5f),
                 new EndingLine("변호인", "피험자 동의서, 윤리 심사 서명, 감식 결과 흔적 없는 곡괭이.", 4f),
                 new EndingLine("변호인", "모든 증거가 사고였음을 가리키고 있습니다.", 3.5f),
-                new EndingLine("민서", "거짓말이야!", 2f),
-                new EndingLine("민서", "네가 죽였잖아! 진실을 말해!", 3f),
+                new EndingLine("한민서", "거짓말이야!", 2f),
+                new EndingLine("한민서", "네가 죽였잖아! 진실을 말해!", 3f),
                 new EndingLine("", "[일러스트] 피고인석에서 고개를 돌려\n민서를 보며 입꼬리만 올린다.", 4.5f),
                 new EndingLine("판사", "정숙하십시오.", 2f),
                 new EndingLine("판사", "증거 불충분으로 피고인에게 무죄를 선고합니다.", 4f),
                 new EndingLine("", "[일러스트] 몇 년 뒤.\n연구 기업 대표가 된 나의 넓은 집.", 4f),
                 new EndingLine("", "[일러스트] 비밀 진열실.\n진실 유물 다섯 개가 조명 아래 놓여 있다.", 4.5f),
-                new EndingLine("플레이어", "잊으면 안 되는 것들이니까.", 4f),
+                new EndingLine("", "[일러스트] 진열실 한가운데,\n열다섯 장을 이어 붙인 민의 편지.", 4.5f, false, true),
+                new EndingLine("진우", "잊으면 안 되는 것들이니까.", 4f),
                 new EndingLine("", "[일러스트] 와인 잔을 든 채\n민의 사진 앞에 선다.", 6f),
+                new EndingLine("", "[편지 마지막 줄]\n그러니까 도망치지 마.", 4f, false, true),
             }, "기억 로비\n\n엔딩 2 - 은폐", true);
 
             // ----- 민의 쪽지 15장 (기획서 v0.5 지속성 장치) -----
@@ -358,7 +372,7 @@ namespace MemoryLobby.EditorTools
         private static string BuildLobby(GameDatabase db)
         {
             Scene scene = NewScene();
-            SetupLighting(new Color(0.78f, 0.78f, 0.8f), 0.9f);
+            SetupLighting(new Color(0.5f, 0.5f, 0.53f), 0.55f);
             var env = new GameObject("Environment").transform;
 
             // 바닥과 벽 (천장 없음: 위쪽은 흰 배경)
@@ -621,7 +635,8 @@ namespace MemoryLobby.EditorTools
                 $"{d.Number}. {d.DisplayName}\n<size=60%>{d.GoalText}</size>\n\n" +
                 "<size=45%>이 던전의 실제 게임은 다음 단계에서 만듭니다.\n" +
                 "유물 둘 중 하나를 줍고 빨간 버튼으로 클리어하세요.\n" +
-                "진실 유물은 구석의 높은 단 위에 있습니다.</size>",
+                "진실 유물은 구석의 높은 단 위에 있습니다.\n" +
+                "민의 쪽지 3장이 방 곳곳에 숨어 있습니다.</size>",
                 6f, Color.black, new Vector2(14f, 5f));
 
             FirstPersonController player = CreatePlayer(new Vector3(0f, 0f, -7f), 0f, Color.black);
@@ -647,9 +662,29 @@ namespace MemoryLobby.EditorTools
             GameObject exit = Box("ExitPortal", null, new Vector3(0f, 1.7f, -8.7f), new Vector3(2.4f, 3.4f, 0.2f), M("Portal"));
             exit.AddComponent<DungeonExit>();
 
+            // 민의 쪽지 3장: 쉬운 곳 / 기둥 뒤 / 먼 구석
+            int first = (d.Number - 1) * 3;
+            Box("NoteCrate", env, new Vector3(-6f, 0.4f, -2f), new Vector3(0.8f, 0.8f, 0.8f), wall);
+            BuildNote(first, new Vector3(-6f, 1.0f, -2f), 20f);
+            BuildNote(first + 1, new Vector3(4.5f, 0.45f, 8.4f), -35f);
+            BuildNote(first + 2, new Vector3(-8.2f, 0.45f, 8.2f), 60f);
+
             Transform spawn = Marker("Spawn", new Vector3(0f, 0f, -7f), 0f);
             manager.EditorSetup(d, player, spawn, new[] { truth, cover }, exit);
             return SaveScene(scene, d.SceneName);
+        }
+
+        /// <summary>민의 쪽지 한 장 (살짝 빛나는 종이 + 작은 불빛)</summary>
+        private static void BuildNote(int index, Vector3 position, float yaw)
+        {
+            GameObject note = Box($"Note_{index + 1:00}", null, position, new Vector3(0.32f, 0.03f, 0.42f), M("NoteGlow"));
+            note.transform.rotation = Quaternion.Euler(12f, yaw, 0f);
+            // 얇은 종이라 조준이 어렵지 않도록 판정 상자를 키운다
+            var col = note.GetComponent<BoxCollider>();
+            if (col != null) col.size = new Vector3(1.4f, 8f, 1.4f);
+            note.AddComponent<NotePickup>().EditorSetup(index);
+            Light l = PointLight("Glow", position + Vector3.up * 0.3f, new Color(1f, 0.85f, 0.55f), 0.6f, 2.2f);
+            l.transform.SetParent(note.transform, true);
         }
 
         private static ArtifactPickup BuildPickup(ArtifactData data, DungeonManager manager, Vector3 basePos, float yaw)
@@ -739,9 +774,49 @@ namespace MemoryLobby.EditorTools
             UIFactory.CreateEventSystem();
             Transform spawn = Marker("Spawn", new Vector3(0f, 0f, -3f), 0f);
             new GameObject("Dungeon6Manager").AddComponent<Dungeon6Manager>().EditorSetup(player, spawn);
+            BuildLetterScene(player.transform, new Vector3(0f, 0f, fz));
 
             return SaveScene(scene, d.SceneName);
         }
+
+        /// <summary>최종 방 히든 장면: 쪽지 15장이 큐브 위로 모여 민의 편지가 된다</summary>
+        private static void BuildLetterScene(Transform player, Vector3 roomCenter)
+        {
+            var root = new GameObject("MinLetterScene").transform;
+            root.position = roomCenter;
+            var gather = new GameObject("GatherPoint").transform;
+            gather.SetParent(root, false);
+            gather.localPosition = new Vector3(0f, 3.1f, 1f);
+
+            var papers = new Transform[GameSaveData.NoteCount];
+            for (int i = 0; i < papers.Length; i++)
+            {
+                float angle = i * Mathf.PI * 2f / papers.Length;
+                Vector3 local = new Vector3(Mathf.Cos(angle) * 3.4f, 1.3f + (i % 3) * 0.6f, 1f + Mathf.Sin(angle) * 3.4f);
+                GameObject paper = Box($"LetterPaper_{i + 1:00}", root, local, new Vector3(0.3f, 0.4f, 0.02f), M("NoteGlow"), false);
+                paper.transform.localRotation = Quaternion.Euler(0f, -angle * Mathf.Rad2Deg + 90f, (i % 2 == 0) ? 8f : -8f);
+                papers[i] = paper.transform;
+            }
+            Light glow = PointLight("LetterGlow", roomCenter + new Vector3(0f, 3.1f, 1f), new Color(1f, 0.82f, 0.55f), 0f, 9f);
+            glow.transform.SetParent(root, true);
+
+            root.gameObject.AddComponent<MinLetterScene>().EditorSetup(player, gather, papers, glow, LetterText());
+        }
+
+        private static string LetterText() =>
+            "<size=85%>진우에게.\n\n" +
+            "이거 읽을 때쯤이면 너 화가 많이 나 있겠지. 그래도 끝까지 읽어 줘. " +
+            "라면 물은 못 맞춰도, 넌 원래 끝까지 하는 애잖아.\n\n" +
+            "엄마가 너를 우리 둘째라고 부르던 날, 사실 하나도 안 서운했어. " +
+            "지켜야 할 사람이 하나 더 생긴 것 같아서 좋았어.\n\n" +
+            "LOBBY는 엄마 때문에 시작했지만, 나는 그걸 만드는 너를 보는 게 더 좋았어. " +
+            "설계도 위에 엎드려 자던 너, 누나 도시락 반찬을 몰래 바꿔 먹던 너.\n\n" +
+            "번호로 불리는 사람들 일은 알고 있어. 그래서 내일 다 말할 거야. " +
+            "그 전에 너한테 먼저 말하고 싶었어. 네가 직접 말하면, 나는 옆에 서 있을게.\n\n" +
+            "엄마는 끝내 내 이름을 못 불렀지만 괜찮아. 대신 내가 기억할게. " +
+            "엄마도, 너도, 우리가 이걸 왜 시작했는지도.\n\n" +
+            "그러니까 도망치지 마. 같이 책임지자.\n\n" +
+            "- 너의 친구, 민</size>";
 
         /// <summary>가운데에 폭 3m 통로 구멍이 있는 벽 (z 위치, 벽 절반 너비, 높이)</summary>
         private static void WallWithGap(Transform parent, float z, float halfWidth, float height)
@@ -970,8 +1045,8 @@ namespace MemoryLobby.EditorTools
         private static void CreateMaterials()
         {
             mats.Clear();
-            MakeMat("LobbyFloor", new Color(0.9f, 0.9f, 0.92f));
-            MakeMat("LobbyWall", new Color(0.97f, 0.97f, 0.98f));
+            MakeMat("LobbyFloor", new Color(0.8f, 0.8f, 0.82f));
+            MakeMat("LobbyWall", new Color(0.88f, 0.88f, 0.9f));
             MakeMat("GateFrame", new Color(0.2f, 0.2f, 0.23f));
             MakeMat("Portal", Color.white, 1.5f);
             MakeMat("Cube", new Color(0.8f, 0.8f, 0.85f), 1f);
@@ -988,6 +1063,7 @@ namespace MemoryLobby.EditorTools
             MakeMat("Callus", new Color(0.78f, 0.62f, 0.5f));
             MakeMat("RedStain", new Color(0.45f, 0.07f, 0.06f));
             MakeMat("Cork", new Color(0.62f, 0.48f, 0.33f));
+            MakeMat("NoteGlow", new Color(1f, 0.93f, 0.72f), 0.9f);
         }
 
         private static Material M(string name)

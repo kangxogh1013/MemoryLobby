@@ -13,15 +13,18 @@ namespace MemoryLobby
         [Min(0.5f)] public float duration = 3f;
         [Tooltip("진실 유물 5개를 모두 넣었을 때만 나오는 줄")]
         public bool onlyIfAllTruth;
+        [Tooltip("던전 6에서 민의 편지(쪽지 15장)를 읽었을 때만 나오는 줄")]
+        public bool onlyIfLetter;
 
         public EndingLine() { }
 
-        public EndingLine(string speaker, string text, float duration = 3f, bool onlyIfAllTruth = false)
+        public EndingLine(string speaker, string text, float duration = 3f, bool onlyIfAllTruth = false, bool onlyIfLetter = false)
         {
             this.speaker = speaker;
             this.text = text;
             this.duration = duration;
             this.onlyIfAllTruth = onlyIfAllTruth;
+            this.onlyIfLetter = onlyIfLetter;
         }
     }
 

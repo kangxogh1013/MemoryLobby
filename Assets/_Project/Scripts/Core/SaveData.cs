@@ -24,6 +24,7 @@ namespace MemoryLobby
         public bool[] notesFound = new bool[NoteCount];                       // 쪽지 획득 여부
         public int speakerLineShown = -1;                                     // 로비 스피커가 마지막으로 말한 클리어 수
         public int graffitiLinesSeen;                                         // 독백까지 본 낙서 줄 수
+        public bool letterRead;                                               // 던전 6 민의 편지 장면을 봤는지
 
         /// <summary>예전 저장 파일처럼 배열 길이가 안 맞으면 바로잡는다.</summary>
         public void Validate()

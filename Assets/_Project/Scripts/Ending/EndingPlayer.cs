@@ -42,10 +42,11 @@ namespace MemoryLobby
 
             var sequences = new List<EndingSequence> { db.CommonIntro, result == 1 ? db.Ending1 : db.Ending2 };
             bool allTruth = FinalMemoryCube.CountInserted(ArtifactType.Truth) >= 5;
-            StartCoroutine(Play(sequences, allTruth));
+            bool letter = GameSession.Data.letterRead;
+            StartCoroutine(Play(sequences, allTruth, letter));
         }
 
-        private IEnumerator Play(List<EndingSequence> sequences, bool allTruth)
+        private IEnumerator Play(List<EndingSequence> sequences, bool allTruth, bool letter)
         {
             yield return new WaitForSeconds(0.8f);
             EndingSequence last = null;
@@ -57,6 +58,7 @@ namespace MemoryLobby
                 foreach (EndingLine line in seq.Lines)
                 {
                     if (line.onlyIfAllTruth && !allTruth) continue;
+                    if (line.onlyIfLetter && !letter) continue; // 편지를 읽은 회차에만
                     yield return ShowLine(line);
                 }
             }

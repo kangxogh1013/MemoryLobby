@@ -20,80 +20,104 @@ MonoBehaviour:
       \uB0B8\uB2E4."
     duration: 5
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
     text: "\uB0B4\uC77C \uC774 \uC790\uB8CC\uB97C \uB118\uAE38 \uAC70\uC57C."
     duration: 3
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
     text: "\uADF8 \uC804\uC5D0 \uC624\uB298 \uBC24 \uB108\uD55C\uD14C \uBA3C\uC800
       \uAC08\uAC8C."
     duration: 3
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
     text: "\uB124\uAC00 \uC9C1\uC811 \uB9D0\uD558\uBA74 \uB098\uB3C4 \uC606\uC5D0
       \uC11C \uC788\uC744\uAC8C."
     duration: 3.5
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
     text: "\uAC19\uC774 \uCC45\uC784\uC9C0\uC790. \uC6B0\uB9AC \uB458\uC774 \uC2DC\uC791\uD55C
       \uAC70\uB2C8\uAE4C."
     duration: 3.5
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC (\uC74C\uC131 \uAE30\uB85D)"
     text: "\uADF8\uB7EC\uB2C8\uAE4C \uB3C4\uB9DD\uCE58\uC9C0 \uB9C8."
     duration: 3.5
     onlyIfAllTruth: 0
+    onlyIfLetter: 0
   - speaker: 
     text: "\uD770 \uBC29. \uBCBD\uC774 \uBAA8\uB450 \uC720\uB9AC\uB85C \uBC14\uB010\uB2E4.\n\uC720\uB9AC
       \uB108\uBA38\uC5D0 \uBBFC\uC11C\uAC00 \uC11C \uC788\uB2E4."
     duration: 4
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC\uC11C"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC\uC11C"
     text: "\uC774\uC81C \uB2E4 \uAE30\uC5B5\uD558\uC9C0?"
     duration: 3
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: ...
     duration: 2
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: "\uBBFC\uC740 \uADF8\uB0A0 \uBC24 \uC800\uB97C \uB3C4\uC6B0\uB7EC \uC654\uC5B4\uC694."
     duration: 3.5
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: "\uADF8\uB7F0\uB370 \uC800\uB294 \uADF8\uAC78 \uB4E3\uC9C0\uB3C4 \uC54A\uACE0."
     duration: 3.5
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: "\uC81C\uAC00 \uC8FD\uC600\uC2B5\uB2C8\uB2E4."
     duration: 4
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: "\uD53C\uD5D8\uC790\uB4E4 \uAE30\uC5B5\uC744 \uB418\uB3CC\uB9AC\uB294 \uBC29\uBC95\uB3C4
       \uC804\uBD80 \uB9D0\uD560\uAC8C\uC694."
     duration: 4
     onlyIfAllTruth: 0
-  - speaker: "\uBBFC\uC11C"
+    onlyIfLetter: 0
+  - speaker: "\uD55C\uBBFC\uC11C"
     text: "...\uC65C \uC774\uC81C\uC57C."
     duration: 3
     onlyIfAllTruth: 0
-  - speaker: "\uD50C\uB808\uC774\uC5B4"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
     text: "\uC774\uBC88\uC5D4 \uB05D\uAE4C\uC9C0 \uB4E4\uC5C8\uC73C\uB2C8\uAE4C\uC694."
     duration: 4
     onlyIfAllTruth: 0
-  - speaker: 
-    text: "[\uAE30\uB85D\uC9C0] \uC9C4\uC220 \uC644\uB8CC - \uC7AC\uC2DC\uB3C4 \uC885\uB8CC"
+    onlyIfLetter: 0
+  - speaker: "\uC9C4\uC6B0"
+    text: "\uBBFC\uC774 \uB0A8\uAE34 \uD3B8\uC9C0\uB3C4... \uB05D\uAE4C\uC9C0 \uC77D\uC5C8\uC5B4\uC694."
     duration: 3.5
     onlyIfAllTruth: 0
+    onlyIfLetter: 1
+  - speaker: 
+    text: "[\uAE30\uB85D\uC9C0] \uC774\uB984: \uC9C4\uC6B0 - \uC9C4\uC220 \uC644\uB8CC
+      - \uC7AC\uC2DC\uB3C4 \uC885\uB8CC"
+    duration: 3.5
+    onlyIfAllTruth: 0
+    onlyIfLetter: 0
   - speaker: 
     text: "[\uC77C\uB7EC\uC2A4\uD2B8] \uD53C\uD5D8\uC790 01, 02, 03...\n\uBC88\uD638
       \uB300\uC2E0 \uC774\uB984\uC744 \uB418\uCC3E\uB294\uB2E4."
     duration: 5
     onlyIfAllTruth: 1
+    onlyIfLetter: 0
   - speaker: 
     text: "[\uC77C\uB7EC\uC2A4\uD2B8] \uC218\uAC11\uC744 \uCC2C \uCC44\n\uCC98\uC74C\uC73C\uB85C
       \uBBFC\uC758 \uC0AC\uC9C4\uC744 \uB611\uBC14\uB85C \uBC14\uB77C\uBCF8\uB2E4."
     duration: 6
     onlyIfAllTruth: 0
+    onlyIfLetter: 0
   creditText: "\uAE30\uC5B5 \uB85C\uBE44\n\n\uC5D4\uB529 1 - \uC790\uBC31"
   silentCredits: 0

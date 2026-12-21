@@ -16,7 +16,7 @@ namespace MemoryLobby.EditorTools
     /// 메뉴: LOBBY > 전체 생성 (데이터 + 씬)
     /// 다시 실행하면 데이터 문구와 씬을 새로 만든다 (씬에서 손으로 바꾼 내용은 덮어써진다).
     /// </summary>
-    public static class ProjectBuilder
+    public static partial class ProjectBuilder
     {
         private const string Root = "Assets/_Project";
         private const string DataFolder = Root + "/Data";
@@ -248,6 +248,9 @@ namespace MemoryLobby.EditorTools
                 EditorUtility.SetDirty(notes[i]);
             }
 
+            // ----- 던전 1 수치 테이블 -----
+            BuildEggConfig();
+
             // ----- 데이터베이스 -----
             var db = LoadOrCreate<GameDatabase>(DatabasePath);
             db.EditorInit(
@@ -332,7 +335,8 @@ namespace MemoryLobby.EditorTools
                 BuildTitle(),
                 BuildLobby(db),
             };
-            for (int n = 1; n <= 5; n++) scenes.Add(BuildPlaceholderDungeon(n));
+            scenes.Add(BuildDungeon1(1)); // 던전 1: 실제 게임 (거대 알 클리커)
+            for (int n = 2; n <= 5; n++) scenes.Add(BuildPlaceholderDungeon(n));
             scenes.Add(BuildDungeon6(6));
             scenes.Add(BuildEnding());
 

@@ -125,7 +125,7 @@ namespace MemoryLobby
                 return;
             }
 
-            if (allowPause && !GameInput.GameplayBlocked && GameInput.Pause.WasPressedThisFrame())
+            if (allowPause && !GameInput.GameplayBlocked && !GameInput.JustUnblocked && GameInput.Pause.WasPressedThisFrame())
                 OpenPause();
         }
 

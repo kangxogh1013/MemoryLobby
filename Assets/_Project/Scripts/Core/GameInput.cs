@@ -26,6 +26,13 @@ namespace MemoryLobby
 
         public static bool GameplayBlocked => blockCount > 0;
 
+        /// <summary>
+        /// 마지막으로 입력 차단이 모두 풀린 프레임. UI 를 닫은 키(E)가 같은 프레임에
+        /// 다시 상호작용으로 처리되지 않게 할 때 쓴다.
+        /// </summary>
+        public static int UnblockedFrame { get; private set; } = -1;
+        public static bool JustUnblocked => UnblockedFrame == Time.frameCount;
+
         public static void EnsureInit()
         {
             if (initialized) return;
@@ -65,6 +72,7 @@ namespace MemoryLobby
         public static void PopBlock()
         {
             blockCount = Mathf.Max(0, blockCount - 1);
+            if (blockCount == 0) UnblockedFrame = Time.frameCount;
             RefreshCursor();
         }
 

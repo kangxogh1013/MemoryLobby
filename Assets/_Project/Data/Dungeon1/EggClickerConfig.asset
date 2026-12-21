@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cffbfe055a9916c4ba2b5892b77ac63f, type: 3}
+  m_Name: EggClickerConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.EggClickerConfig
+  eggMaxHp: 100000000
+  hitRange: 40
+  baseClickDamage: 1
+  damageGrowth: 1.6
+  baseAttackRate: 3
+  attackRatePerLevel: 0.5
+  critChancePerLevel: 0.03
+  critChanceMax: 0.3
+  critMultiplier: 3
+  burningHits: 15
+  burningWindow: 3
+  burningBaseDuration: 5
+  burningDurationPerLevel: 1
+  burningMultiplier: 2
+  moveSpeedPerLevel: 0.1
+  jumpPerLevel: 0.15
+  revealSeconds: 10
+  revealCooldown: 20
+  workerPriceGrowth: 1.15
+  workerDoubleEvery: 10
+  upgrades:
+  - name: "\uB300\uBBF8\uC9C0 \uC99D\uAC00"
+    description: "\uD074\uB9AD \uB300\uBBF8\uC9C0\uAC00 Lv\uB2F9 1.6\uBC30"
+    maxLevel: 20
+    baseCost: 20
+    costGrowth: 2.2
+  - name: "\uACF5\uC18D \uC99D\uAC00"
+    description: "\uB204\uB974\uACE0 \uC788\uC744 \uB54C \uCD08\uB2F9 \uACF5\uACA9
+      +0.5\uD68C"
+    maxLevel: 10
+    baseCost: 100
+    costGrowth: 3
+  - name: "\uD06C\uB9AC\uD2F0\uCEEC \uD655\uB960"
+    description: "Lv\uB2F9 +3%, \uD06C\uB9AC\uD2F0\uCEEC\uC740 3\uBC30 \uB300\uBBF8\uC9C0"
+    maxLevel: 10
+    baseCost: 500
+    costGrowth: 3
+  - name: "\uBC84\uB2DD"
+    description: "3\uCD08 \uC548\uC5D0 15\uBC88 \uB54C\uB9AC\uBA74 5\uCD08\uAC04
+      \uD074\uB9AD \uB300\uBBF8\uC9C0 2\uBC30"
+    maxLevel: 1
+    baseCost: 5000
+    costGrowth: 1
+  - name: "\uBC84\uB2DD \uC9C0\uC18D \uC2DC\uAC04"
+    description: "\uBC84\uB2DD \uC2DC\uAC04 Lv\uB2F9 +1\uCD08"
+    maxLevel: 5
+    baseCost: 20000
+    costGrowth: 3
+  - name: "\uC774\uC18D \uC99D\uAC00"
+    description: "\uC774\uB3D9 \uC18D\uB3C4 Lv\uB2F9 +10%"
+    maxLevel: 5
+    baseCost: 1000
+    costGrowth: 2
+  - name: "\uC810\uD504 \uC99D\uAC00"
+    description: "\uC810\uD504 \uB192\uC774 Lv\uB2F9 +15%"
+    maxLevel: 5
+    baseCost: 1000
+    costGrowth: 2
+  - name: "\uC228\uC740 \uBC1C\uD310 \uBCF4\uAE30"
+    description: "\uD22C\uBA85 \uBC1C\uD310\uC774 10\uCD08\uAC04 \uBCF4\uC778\uB2E4
+      (\uC7AC\uC0AC\uC6A9 \uAC00\uB2A5)"
+    maxLevel: 1
+    baseCost: 50000
+    costGrowth: 1
+  workers:
+  - plateName: "\uD53C\uD5D8\uC790 01"
+    jobName: "\uBCD1\uC544\uB9AC \uC54C\uBC14"
+    unlockDamage: 100
+    basePrice: 50
+    dps: 2
+    color: {r: 0.85, g: 0.46750003, b: 0.46750003, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 02"
+    jobName: "\uB9DD\uCE58 \uC54C\uBC14"
+    unlockDamage: 500
+    basePrice: 300
+    dps: 8
+    color: {r: 0.85, g: 0.65875, b: 0.46750003, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 03"
+    jobName: "\uACE1\uAD2D\uC774 \uC54C\uBC14"
+    unlockDamage: 1000
+    basePrice: 800
+    dps: 18
+    color: {r: 0.85, g: 0.85, b: 0.46750003, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 04"
+    jobName: "\uB4DC\uB9B4 \uAE30\uC0AC"
+    unlockDamage: 5000
+    basePrice: 4000
+    dps: 75
+    color: {r: 0.65875, g: 0.85, b: 0.46750003, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 05"
+    jobName: "\uCC29\uC554\uAE30 \uAE30\uC0AC"
+    unlockDamage: 10000
+    basePrice: 10000
+    dps: 180
+    color: {r: 0.46750003, g: 0.85, b: 0.46750003, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 06"
+    jobName: "\uAD74\uCC29\uAE30 \uAE30\uC0AC"
+    unlockDamage: 50000
+    basePrice: 50000
+    dps: 750
+    color: {r: 0.46750003, g: 0.85, b: 0.65875, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 07"
+    jobName: "\uCCA0\uAC70\uBC18"
+    unlockDamage: 100000
+    basePrice: 120000
+    dps: 1800
+    color: {r: 0.46750003, g: 0.85, b: 0.85, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 08"
+    jobName: "\uD3ED\uD30C \uC804\uBB38\uAC00"
+    unlockDamage: 500000
+    basePrice: 600000
+    dps: 7500
+    color: {r: 0.46750003, g: 0.65875, b: 0.85, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 09"
+    jobName: "\uB808\uC774\uC800 \uAE30\uC220\uC790"
+    unlockDamage: 1000000
+    basePrice: 1500000
+    dps: 18000
+    color: {r: 0.46750003, g: 0.46750003, b: 0.85, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 10"
+    jobName: "\uC6B4\uC11D \uC18C\uD658\uC0AC"
+    unlockDamage: 5000000
+    basePrice: 7000000
+    dps: 75000
+    color: {r: 0.65875, g: 0.46750003, b: 0.85, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 11"
+    jobName: "\uC2DC\uAC04 \uAC00\uC18D\uC790"
+    unlockDamage: 10000000
+    basePrice: 15000000
+    dps: 180000
+    color: {r: 0.85, g: 0.46750003, b: 0.85, a: 1}
+  - plateName: "\uD53C\uD5D8\uC790 12"
+    jobName: "\uAE30\uC5B5\uC758 \uD30C\uC218\uAFBC"
+    unlockDamage: 30000000
+    basePrice: 40000000
+    dps: 525000
+    color: {r: 0.85, g: 0.46750003, b: 0.65875, a: 1}

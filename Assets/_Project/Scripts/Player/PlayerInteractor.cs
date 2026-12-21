@@ -40,7 +40,8 @@ namespace MemoryLobby
             bool usable = current != null && current.CanInteract;
             SetPrompt(usable ? current.Prompt : null);
 
-            if (usable && GameInput.Interact.WasPressedThisFrame())
+            // UI 를 닫은 E 가 같은 프레임에 다시 상호작용을 일으키지 않게 한다
+            if (usable && !GameInput.JustUnblocked && GameInput.Interact.WasPressedThisFrame())
                 current.Interact(this);
         }
 

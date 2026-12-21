@@ -49,6 +49,21 @@ namespace MemoryLobby.EditorTools
             Debug.Log("[LOBBY] 슬롯 0 던전 1: 알 체력 1000");
         }
 
+        [MenuItem("LOBBY/테스트/던전 1 - 알바 방 전부 열기 + 3명씩", priority = 113)]
+        public static void TestD1Workers()
+        {
+            EggClickerSave s = LoadD1Save();
+            const double unlockAll = 3e7;
+            if (s.totalDamage < unlockAll)
+            {
+                s.eggHp = System.Math.Max(1, s.eggHp - (unlockAll - s.totalDamage));
+                s.totalDamage = unlockAll;
+            }
+            for (int i = 0; i < s.workerCounts.Length; i++) s.workerCounts[i] = System.Math.Max(s.workerCounts[i], 3);
+            SaveSystem.SaveDungeon(0, 1, s);
+            Debug.Log("[LOBBY] 슬롯 0 던전 1: 알바 방 12개 열림, 알바 3명씩");
+        }
+
         [MenuItem("LOBBY/테스트/던전 1 - 클리어 시뮬레이션 (파일로 저장)", priority = 112)]
         public static void TestD1Simulation()
         {
@@ -132,16 +147,20 @@ namespace MemoryLobby.EditorTools
 
         private static string BuildDungeon1(int number)
         {
+            ConfigureD1Art(); // Art/D1 텍스처 가져오기 설정 (새 씬을 만들기 전에)
             Scene scene = NewScene();
             DungeonData d = LoadDungeonAsset(number);
             var cfg = AssetDatabase.LoadAssetAtPath<EggClickerConfig>(EggConfigPath);
             SetupLighting(new Color(0.42f, 0.39f, 0.33f), 0.35f);
 
-            Material floor = ThemeMat("D1_Floor", new Color(0.32f, 0.28f, 0.2f));
-            Material wall = ThemeMat("D1_Wall", new Color(0.78f, 0.7f, 0.52f));
-            Material eggMat = MakeMat("D1_Egg", new Color(0.98f, 0.93f, 0.8f), 0.15f);
+            // 텍스처: 피그마 'LOBBY - 던전 1 아트' (Art/D1/Textures)
+            Material floor = TexMat("D1_Floor", "Textures/T_D1_Floor.png", new Color(0.32f, 0.28f, 0.2f), Vector2.one);
+            Material wall = TexMat("D1_Wall", "Textures/T_D1_Wall.png", new Color(0.78f, 0.7f, 0.52f), Vector2.one);
+            Material ceiling = TexMat("D1_Ceiling", "Textures/T_D1_Ceiling.png", new Color(0.75f, 0.65f, 0.48f), Vector2.one);
+            Material eggWall = TexMat("D1_EggRoomWall", "Textures/T_D1_EggRoomWall.png", new Color(0.75f, 0.66f, 0.48f), Vector2.one);
+            Material eggMat = TexMat("D1_Egg", "Textures/T_D1_EggShell.png", new Color(0.98f, 0.93f, 0.8f), new Vector2(2f, 2f), 0.15f);
             Material crackMat = MakeMat("D1_Crack", new Color(0.12f, 0.08f, 0.05f));
-            Material hidden = MakeMat("D1_HiddenPlatform", new Color(0.55f, 0.85f, 1f), 1.2f);
+            Material hidden = TexMat("D1_HiddenPlatform", "Textures/T_D1_HiddenPlatform.png", new Color(0.55f, 0.85f, 1f), Vector2.one, 1.2f);
             Material shelf = ThemeMat("D1_Shelf", new Color(0.45f, 0.35f, 0.25f));
 
             var env = new GameObject("Environment").transform;
@@ -158,6 +177,8 @@ namespace MemoryLobby.EditorTools
             Box("Wall_North_R", hall, new Vector3(4f, 2f, 5f), new Vector3(2f, 4f, 0.3f), wall);
             PointLight("HallLight", new Vector3(0f, 3.6f, 0f), new Color(1f, 0.9f, 0.75f), 2f, 12f);
 
+            Quad("InfoBoard", hall, new Vector3(-4.84f, 2.6f, 0f), FaceToward(Vector3.right), new Vector2(8.4f, 4.2f),
+                CutoutMat("D1_SignBoard", "Signs/SG_D1_Board.png", false));
             WorldText("Info", hall, new Vector3(-4.8f, 2.6f, 0f), Quaternion.Euler(0f, -90f, 0f),
                 $"{d.Number}. {d.DisplayName}\n<size=55%>{d.GoalText}\n\n좌클릭으로 알을 때리면 대미지만큼 돈을 번다\n" +
                 "누적 대미지가 쌓이면 복도의 알바 방이 열린다</size>", 4.5f, new Color(0.15f, 0.12f, 0.08f), new Vector2(8f, 3f));
@@ -176,19 +197,20 @@ namespace MemoryLobby.EditorTools
 
             // 상점 카운터
             GameObject counter = Box("ShopCounter", hall, new Vector3(3.6f, 0.55f, 0.5f), new Vector3(1.2f, 1.1f, 3f), M("Pedestal"));
-            WorldText("ShopSign", hall, new Vector3(4.8f, 2.6f, 0.5f), Quaternion.Euler(0f, 90f, 0f), "상점\n<size=50%>능력 업그레이드</size>",
-                5f, new Color(0.15f, 0.12f, 0.08f), new Vector2(4f, 2f));
+            Quad("ShopSign", hall, new Vector3(4.84f, 2.7f, 0.5f), FaceToward(Vector3.left), new Vector2(2.8f, 1.4f),
+                CutoutMat("D1_SignShop", "Signs/SG_D1_Shop.png", false));
             EggShop shop = counter.AddComponent<EggShop>();
             BuildNote(0, new Vector3(3.6f, 1.35f, -0.6f), 30f); // 쪽지 1: 상점 카운터 위 (쉬움)
 
             // ----- 복도와 알바 방 -----
-            WorkerRoom[] rooms = BuildCorridorAndRooms(env, floor, wall, egg, cfg);
+            WorkerRoom[] rooms = BuildCorridorAndRooms(env, floor, wall, egg, cfg,
+                TexMat("D1_Door", "Textures/T_D1_Door.png", new Color(0.3f, 0.32f, 0.35f), Vector2.one));
             // 쪽지 2: 6번 방(굴착기 기사, 누적 5만) 안쪽 구석
             float room6Z = RoomCenterZ(2);
             BuildNote(1, new Vector3(RoomOuter - 0.8f, 0.45f, room6Z + 2.2f), -20f);
 
             // ----- 알 방 -----
-            Transform eggRoom = BuildEggRoom(env, floor, wall);
+            Transform eggRoom = BuildEggRoom(env, floor, eggWall);
 
             // 거대 알 (체력 바 이름은 "기억 용량")
             GameObject eggObj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -219,6 +241,12 @@ namespace MemoryLobby.EditorTools
             egg.EditorSetup(cfg, manager, player, eggObj.GetComponent<Collider>(), eggObj.transform, cracks, shards,
                 cover.gameObject, platforms, popups);
 
+            // 천장은 이름으로 찾아 천장 텍스처로, 박스 크기에 맞춰 타일링
+            foreach (MeshRenderer r in env.GetComponentsInChildren<MeshRenderer>(true))
+                if (r.gameObject.name == "Ceiling") r.sharedMaterial = ceiling;
+            int tiled = AddTiling(scene, floor, 2f) + AddTiling(scene, wall, 2f) + AddTiling(scene, ceiling, 2.5f) + AddTiling(scene, eggWall, 4f);
+            Debug.Log($"[LOBBY] 던전 1: 타일링 박스 {tiled}개");
+
             return SaveScene(scene, d.SceneName);
         }
 
@@ -226,7 +254,7 @@ namespace MemoryLobby.EditorTools
 
         /// <summary>복도 40m 와 양옆 알바 방 12개. 방 번호는 왼쪽 1, 오른쪽 2, 왼쪽 3 ... 순서</summary>
         private static WorkerRoom[] BuildCorridorAndRooms(Transform env, Material floor, Material wall,
-            EggClickerManager egg, EggClickerConfig cfg)
+            EggClickerManager egg, EggClickerConfig cfg, Material doorTex)
         {
             var root = new GameObject("Corridor").transform;
             root.SetParent(env, false);
@@ -242,7 +270,7 @@ namespace MemoryLobby.EditorTools
                 PointLight($"CorridorLight_{i}", new Vector3(0f, 3.6f, CorridorStart + 5f + i * 10f), new Color(1f, 0.85f, 0.65f), 1.6f, 11f);
 
             var rooms = new WorkerRoom[12];
-            Material doorMat = M("GateFrame");
+            Material doorMat = doorTex;
             Material terminal = MakeMat("D1_Terminal", new Color(0.25f, 0.55f, 0.45f), 0.6f);
             Material rock = ThemeMat("D1_Rock", new Color(0.85f, 0.8f, 0.68f));
 
@@ -295,25 +323,22 @@ namespace MemoryLobby.EditorTools
             Box("EggChunk", room, new Vector3(side * (RoomOuter - 1.4f), 0.6f, zc), new Vector3(1.4f, 1.2f, 1.4f), rock);
 
             // 알바 5명 (보유 수만큼 보인다)
-            Material workerMat = ThemeMat($"D1_Worker_{index + 1:00}", cfg.Workers[index].color);
+            Material workerMat = CutoutMat($"D1_WorkerSprite_{index + 1:00}", $"Workers/S_D1_Worker_{index + 1:00}.png", true);
             var figures = new Transform[5];
             for (int i = 0; i < 5; i++)
             {
-                GameObject f = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                f.name = $"Worker_{i + 1}";
-                Object.DestroyImmediate(f.GetComponent<Collider>());
-                f.transform.SetParent(room, false);
                 float ang = (i - 2) * 0.55f;
-                float r = 1.6f;
-                f.transform.localPosition = new Vector3(side * (RoomOuter - 1.4f) - side * Mathf.Cos(ang) * r, 0.75f, zc + Mathf.Sin(ang) * r);
-                f.transform.localScale = new Vector3(0.5f, 0.75f, 0.5f);
-                f.GetComponent<Renderer>().sharedMaterial = workerMat;
-                Box("Tool", f.transform, new Vector3(0f, 0.6f, 0f), new Vector3(0.25f, 0.6f, 0.25f), doorMat, false);
+                const float r = 1.6f;
+                var pos = new Vector3(side * (RoomOuter - 1.4f) - side * Mathf.Cos(ang) * r, 0.75f, zc + Mathf.Sin(ang) * r);
+                GameObject f = Quad($"Worker_{i + 1}", room, pos, FaceToward(new Vector3(-side, 0f, 0f)), new Vector2(1f, 1.5f), workerMat);
+                f.AddComponent<YBillboard>();
                 figures[i] = f.transform;
             }
 
             // 문패 (복도 쪽 벽, 문 위)
             Quaternion face = Quaternion.Euler(0f, side < 0 ? -90f : 90f, 0f);
+            Quad("PlateBack", room, new Vector3(side * (CorridorHalfWidth - 0.16f), 3.45f, zc), FaceToward(new Vector3(-side, 0f, 0f)),
+                new Vector2(2.4f, 0.9f), CutoutMat("D1_SignPlate", "Signs/SG_D1_Plate.png", false));
             TextMeshPro info = WorldText("Plate", room, new Vector3(side * (CorridorHalfWidth - 0.17f), 3.45f, zc), face, "",
                 3.2f, new Color(0.15f, 0.12f, 0.08f), new Vector2(2.4f, 0.9f));
 
@@ -359,8 +384,8 @@ namespace MemoryLobby.EditorTools
                 PointLight($"EggLight_{i}", EggRoomCenter + new Vector3(Mathf.Cos(a) * 9f, 3f, Mathf.Sin(a) * 9f),
                     new Color(1f, 0.8f, 0.55f), 1.6f, 14f);
             }
-            WorldText("EggTitle", room, new Vector3(0f, 12.5f, 0f), Quaternion.identity, "기억 용량",
-                6f, new Color(0.3f, 0.22f, 0.12f), new Vector2(10f, 2f));
+            Quad("MemoryCapacityPlaque", room, EggRoomCenter + new Vector3(0f, 13f, EggRoomRadius - 0.75f), FaceToward(Vector3.back),
+                new Vector2(8f, 2f), CutoutMat("D1_SignMemory", "Signs/SG_D1_MemoryCapacity.png", false));
             return room;
         }
 
@@ -465,12 +490,19 @@ namespace MemoryLobby.EditorTools
             Image back = UIFactory.CreatePanel(root, "HpBack", new Color(0f, 0f, 0f, 0.6f));
             back.raycastTarget = false;
             UIFactory.Place(back.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(900f, 38f));
+            SetSliced(back, D1Sprite("UI/UI_D1_HpFrame.png"), Color.white);
+            Image eggIcon = UIFactory.CreatePanel(back.transform, "EggIcon", Color.white);
+            eggIcon.raycastTarget = false;
+            eggIcon.sprite = D1Sprite("UI/UI_D1_EggIcon.png");
+            UIFactory.Place(eggIcon.rectTransform, new Vector2(0f, 0.5f), new Vector2(-52f, 0f), new Vector2(56f, 56f));
             Image fill = UIFactory.CreatePanel(back.transform, "HpFill", new Color(0.95f, 0.78f, 0.4f, 0.95f));
             fill.raycastTarget = false;
             UIFactory.Stretch(fill.rectTransform);
-            fill.rectTransform.offsetMin = new Vector2(3f, 3f);
-            fill.rectTransform.offsetMax = new Vector2(-3f, -3f);
-            TextMeshProUGUI hp = UIFactory.CreateText(back.transform, "HpText", font, 24, TextAlignmentOptions.Center, new Color(0.1f, 0.08f, 0.05f));
+            fill.rectTransform.offsetMin = new Vector2(5f, 5f);
+            fill.rectTransform.offsetMax = new Vector2(-5f, -5f);
+            // 진한 호박색으로 물들여 흰 글자가 채움 위, 어두운 틀 위 모두에서 읽히게 한다
+            SetSliced(fill, D1Sprite("UI/UI_D1_HpFill.png"), new Color(0.9f, 0.6f, 0.22f));
+            TextMeshProUGUI hp = UIFactory.CreateText(back.transform, "HpText", font, 24, TextAlignmentOptions.Center, new Color(1f, 0.97f, 0.9f));
             UIFactory.Stretch(hp.rectTransform);
 
             TextMeshProUGUI buff = UIFactory.CreateText(root, "Buff", font, 26, TextAlignmentOptions.Top, new Color(1f, 0.6f, 0.3f));
@@ -492,6 +524,11 @@ namespace MemoryLobby.EditorTools
         {
             Canvas canvas = UIFactory.CreateCanvas("EggShopUI", 20);
             Image panel = UIFactory.CreatePanel(canvas.transform, "ShopPanel", UIFactory.PanelDark);
+            SetSliced(panel, D1Sprite("UI/UI_D1_Panel.png"), Color.white);
+            Sprite rowSprite = D1Sprite("UI/UI_D1_Row.png");
+            Sprite buttonSprite = D1Sprite("UI/UI_D1_Button.png");
+            string[] iconFiles = { "I_D1_0_Damage", "I_D1_1_AttackSpeed", "I_D1_2_Critical", "I_D1_3_Burning",
+                                   "I_D1_4_BurningDuration", "I_D1_5_MoveSpeed", "I_D1_6_Jump", "I_D1_7_Reveal" };
             UIFactory.Place(panel.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1200f, 960f));
             Transform p = panel.transform;
 
@@ -511,18 +548,26 @@ namespace MemoryLobby.EditorTools
                 Image row = UIFactory.CreatePanel(p, $"Row_{i}", new Color(1f, 1f, 1f, 0.05f));
                 row.raycastTarget = false;
                 UIFactory.Place(row.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(1140f, 82f));
+                SetSliced(row, rowSprite, Color.white);
 
-                names[i] = UIFactory.CreateText(row.transform, "Name", font, 28, TextAlignmentOptions.Left, Color.white);
-                UIFactory.Place(names[i].rectTransform, new Vector2(0f, 0.5f), new Vector2(20f, 0f), new Vector2(330f, 70f));
+                Image icon = UIFactory.CreatePanel(row.transform, "Icon", Color.white);
+                icon.raycastTarget = false;
+                icon.sprite = D1Sprite($"Icons/{iconFiles[i]}.png");
+                UIFactory.Place(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(12f, 0f), new Vector2(66f, 66f));
+
+                names[i] = UIFactory.CreateText(row.transform, "Name", font, 25, TextAlignmentOptions.Left, new Color(1f, 0.93f, 0.78f));
+                UIFactory.Place(names[i].rectTransform, new Vector2(0f, 0.5f), new Vector2(92f, 0f), new Vector2(280f, 70f));
                 infos[i] = UIFactory.CreateText(row.transform, "Info", font, 21, TextAlignmentOptions.Left, new Color(0.85f, 0.85f, 0.85f));
                 UIFactory.Place(infos[i].rectTransform, new Vector2(0f, 0.5f), new Vector2(360f, 0f), new Vector2(560f, 76f));
                 buttons[i] = UIFactory.CreateButton(row.transform, "Buy", "", font, new Vector2(200f, 62f));
                 UIFactory.Place((RectTransform)buttons[i].transform, new Vector2(1f, 0.5f), new Vector2(-15f, 0f), new Vector2(200f, 62f));
+                StyleD1Button(buttons[i], buttonSprite);
                 labels[i] = buttons[i].GetComponentInChildren<TextMeshProUGUI>();
                 labels[i].fontSize = 24;
             }
 
             Button close = UIFactory.CreateButton(p, "Close", "닫기 (E)", font, new Vector2(260f, 64f));
+            StyleD1Button(close, buttonSprite);
             UIFactory.Place((RectTransform)close.transform, new Vector2(0.5f, 0f), new Vector2(0f, 25f), new Vector2(260f, 64f));
 
             shop.EditorSetup(egg, panel.gameObject, money, names, infos, buttons, labels, close);

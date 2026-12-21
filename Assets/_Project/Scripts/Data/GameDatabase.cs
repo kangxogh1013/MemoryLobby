@@ -14,6 +14,9 @@ namespace MemoryLobby
         [Header("유물 10개")]
         [SerializeField] private ArtifactData[] artifacts = new ArtifactData[10];
 
+        [Header("민의 쪽지 15장")]
+        [SerializeField] private MemoryNoteData[] notes = new MemoryNoteData[15];
+
         [Header("기록지 기본 문구")]
         [SerializeField, TextArea(8, 20)] private string recordSheetBase;
 
@@ -23,6 +26,7 @@ namespace MemoryLobby
         [SerializeField] private EndingSequence ending2;
 
         public string RecordSheetBase => recordSheetBase;
+        public MemoryNoteData[] Notes => notes;
         public EndingSequence CommonIntro => commonIntro;
         public EndingSequence Ending1 => ending1;
         public EndingSequence Ending2 => ending2;
@@ -42,12 +46,20 @@ namespace MemoryLobby
             return null;
         }
 
+        public MemoryNoteData GetNote(int index)
+        {
+            foreach (MemoryNoteData n in notes)
+                if (n != null && n.Index == index) return n;
+            return null;
+        }
+
 #if UNITY_EDITOR
-        public void EditorInit(DungeonData[] newDungeons, ArtifactData[] newArtifacts, string recordBase,
-            EndingSequence intro, EndingSequence end1, EndingSequence end2)
+        public void EditorInit(DungeonData[] newDungeons, ArtifactData[] newArtifacts, MemoryNoteData[] newNotes,
+            string recordBase, EndingSequence intro, EndingSequence end1, EndingSequence end2)
         {
             dungeons = newDungeons;
             artifacts = newArtifacts;
+            notes = newNotes;
             recordSheetBase = recordBase;
             commonIntro = intro;
             ending1 = end1;

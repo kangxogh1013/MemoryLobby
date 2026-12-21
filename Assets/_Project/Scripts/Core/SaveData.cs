@@ -20,6 +20,11 @@ namespace MemoryLobby
         public string[] insertedArtifactIds = new string[ArtifactDungeonCount]; // 던전 6 문별 삽입 유물 ID
         public int endingResult;                                              // 0 없음, 1 자백, 2 은폐
 
+        public const int NoteCount = 15;                                      // 민의 쪽지 수 (던전당 3장)
+        public bool[] notesFound = new bool[NoteCount];                       // 쪽지 획득 여부
+        public int speakerLineShown = -1;                                     // 로비 스피커가 마지막으로 말한 클리어 수
+        public int graffitiLinesSeen;                                         // 독백까지 본 낙서 줄 수
+
         /// <summary>예전 저장 파일처럼 배열 길이가 안 맞으면 바로잡는다.</summary>
         public void Validate()
         {
@@ -27,6 +32,7 @@ namespace MemoryLobby
             puzzleSolved = FixBool(puzzleSolved, ArtifactDungeonCount);
             carriedArtifactIds = FixString(carriedArtifactIds, ArtifactDungeonCount);
             insertedArtifactIds = FixString(insertedArtifactIds, ArtifactDungeonCount);
+            notesFound = FixBool(notesFound, NoteCount);
         }
 
         private static bool[] FixBool(bool[] source, int length)

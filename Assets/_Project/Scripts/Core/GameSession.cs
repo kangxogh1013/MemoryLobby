@@ -144,6 +144,27 @@ namespace MemoryLobby
             GameEvents.RaiseDungeonCleared(dungeon);
         }
 
+        /// <summary>찾은 민의 쪽지 수</summary>
+        public static int NotesFoundCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (bool found in Data.notesFound)
+                    if (found) count++;
+                return count;
+            }
+        }
+
+        public static bool IsNoteFound(int index) =>
+            index >= 0 && index < GameSaveData.NoteCount && Data.notesFound[index];
+
+        public static void MarkNoteFound(int index)
+        {
+            if (index < 0 || index >= GameSaveData.NoteCount) return;
+            Data.notesFound[index] = true;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {

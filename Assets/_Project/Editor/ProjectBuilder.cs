@@ -206,12 +206,40 @@ namespace MemoryLobby.EditorTools
                 new EndingLine("", "[일러스트] 와인 잔을 든 채\n민의 사진 앞에 선다.", 6f),
             }, "기억 로비\n\n엔딩 2 - 은폐", true);
 
+            // ----- 민의 쪽지 15장 (기획서 v0.5 지속성 장치) -----
+            string[,] noteText =
+            {
+                { "라면", "라면 물 또 많이 넣었지. 설계도는 천재가 그리는데 라면은 왜 이 모양이냐." },
+                { "우리 둘째", "엄마가 너보고 우리 둘째래. 나 서운해도 되냐?" },
+                { "엄마의 이름", "이거 완성되면 엄마가 내 이름 다시 불러 주실까." },
+                { "첫 성공", "첫 실험 성공! 오늘은 내가 산다. 아니 누나가 산대." },
+                { "도시락", "누나가 도시락 두 개 싸 왔어. 네 거 반찬이 더 많아. 진짜로." },
+                { "잠", "요즘 너 잠을 안 자더라. 천천히 가도 돼, 진우야." },
+                { "생일 케이크", "생일 축하해. 케이크는 내가 만들었어. 맛은 묻지 마." },
+                { "폐광", "폐광 실험실은 좀 무섭다. 너 혼자 거기 있지 마." },
+                { "숨기는 것", "요즘 네가 뭘 숨기는 것 같아. 내가 틀렸으면 좋겠다." },
+                { "질투", "엄마가 오늘 네 이름은 불렀어. 내 이름은 몰랐는데. 질투 나네." },
+                { "장례식", "장례식 끝나고 네가 울어서 놀랐어. 너도 우는구나." },
+                { "네 잘못 아니야", "엄마 일은 네 잘못 아니야. 그러니까 이제 멈춰도 돼." },
+                { "자료", "자료는 다 모았어. 근데 아직 아무한테도 안 보냈어." },
+                { "내일", "내일 너랑 얘기하고 싶어. 화내도 괜찮아. 들어만 줘." },
+                { "기억해?", "우리가 이걸 왜 시작했는지 기억해? 나는 아직 기억해." },
+            };
+            EnsureFolder(DataFolder + "/Notes");
+            var notes = new MemoryNoteData[15];
+            for (int i = 0; i < 15; i++)
+            {
+                notes[i] = LoadOrCreate<MemoryNoteData>($"{DataFolder}/Notes/Note_{i + 1:00}.asset");
+                notes[i].EditorInit(i, i / 3 + 1, noteText[i, 0], noteText[i, 1]);
+                EditorUtility.SetDirty(notes[i]);
+            }
+
             // ----- 데이터베이스 -----
             var db = LoadOrCreate<GameDatabase>(DatabasePath);
             db.EditorInit(
                 new[] { d1, d2, d3, d4, d5, d6 },
                 new[] { a1t, a1c, a2t, a2c, a3t, a3c, a4t, a4c, a5t, a5c },
-                RecordBase(), intro, end1, end2);
+                notes, RecordBase(), intro, end1, end2);
             EditorUtility.SetDirty(db);
 
             AssetDatabase.SaveAssets();
@@ -389,13 +417,70 @@ namespace MemoryLobby.EditorTools
             paper.AddComponent<RecordSheetObject>();
             PointLight("RoomLight", rc + new Vector3(0f, 2.9f, 0f), Color.white, 1.2f, 6f);
 
+            // 떡밥: 침대 옆 벽의 긁힌 글씨 (작은 방 벽과 함께 사라짐)
+            TextMeshPro smallGraffiti = WorldText("Graffiti_Small", null, rc + new Vector3(-2.1f, 0.75f, 0.2f),
+                Quaternion.Euler(0f, -90f, 0f), "또 왔어?", 1.4f, new Color(0.3f, 0.2f, 0.2f, 0.8f), new Vector2(1f, 0.3f));
+            smallGraffiti.fontStyle = FontStyles.Italic;
+            smallGraffiti.gameObject.AddComponent<LookTrigger>().EditorSetup("...내 글씨야.", 2.6f);
+            parts.Add(smallGraffiti.transform);
+
+            // 떡밥: 방이 넓어지기 직전 보이는 벽 너머 실루엣 (책상 쪽 남쪽 벽 안쪽)
+            var ghost = new GameObject("GhostGlass").transform;
+            ghost.position = rc + new Vector3(0f, 0f, -2.1f);
+            Box("Glass", ghost, new Vector3(0f, 1.5f, 0f), new Vector3(2.4f, 2.4f, 0.02f), M("Glass"), false);
+            Box("Person", ghost, new Vector3(0.3f, 1.35f, -0.02f), new Vector3(0.55f, 1.7f, 0.02f), M("Silhouette"), false);
+
+            // 떡밥: 손 (카메라 앞, 손목 밴드 M-06, 굳은살과 붉은 얼룩)
+            Transform pivot = player.CameraPivot;
+            var hands = new GameObject("OpeningHands").transform;
+            hands.SetParent(pivot, false);
+            hands.localPosition = new Vector3(0f, -0.2f, 0.5f);
+            hands.localRotation = Quaternion.Euler(-35f, 0f, 0f);
+            Box("Hand_L", hands, new Vector3(-0.11f, 0f, 0f), new Vector3(0.09f, 0.03f, 0.19f), M("Skin"), false);
+            Box("Hand_R", hands, new Vector3(0.11f, 0f, 0f), new Vector3(0.09f, 0.03f, 0.19f), M("Skin"), false);
+            Box("Callus_R", hands, new Vector3(0.11f, 0.017f, 0.04f), new Vector3(0.06f, 0.005f, 0.03f), M("Callus"), false);
+            Box("RedStain_R", hands, new Vector3(0.12f, 0.018f, -0.02f), new Vector3(0.05f, 0.005f, 0.05f), M("RedStain"), false);
+            Box("WristBand_L", hands, new Vector3(-0.11f, 0.005f, -0.11f), new Vector3(0.1f, 0.04f, 0.035f), M("Paper"), false);
+            TextMeshPro band = WorldText("WristBandText", hands, new Vector3(-0.11f, 0.03f, -0.11f), Quaternion.Euler(90f, 0f, 0f),
+                "M-06", 0.35f, Color.black, new Vector2(0.1f, 0.04f));
+            band.fontStyle = FontStyles.Bold;
+
+            // 화면 연출 (검은 화면, 눈꺼풀, 따뜻한 회상). HUD(10)보다 아래라서 자막은 위에 보인다.
+            Canvas overlay = UIFactory.CreateCanvas("OpeningOverlay", 5);
+            Image black = UIFactory.CreatePanel(overlay.transform, "BlackScreen", Color.black);
+            UIFactory.Stretch(black.rectTransform);
+            black.raycastTarget = false;
+            var blackGroup = black.gameObject.AddComponent<CanvasGroup>();
+            Image topLid = UIFactory.CreatePanel(overlay.transform, "TopLid", Color.black);
+            UIFactory.Stretch(topLid.rectTransform);
+            topLid.rectTransform.anchorMin = new Vector2(0f, 0.5f);
+            topLid.raycastTarget = false;
+            Image bottomLid = UIFactory.CreatePanel(overlay.transform, "BottomLid", Color.black);
+            UIFactory.Stretch(bottomLid.rectTransform);
+            bottomLid.rectTransform.anchorMax = new Vector2(1f, 0.5f);
+            bottomLid.raycastTarget = false;
+            Image warm = UIFactory.CreatePanel(overlay.transform, "WarmFlash", new Color(1f, 0.72f, 0.4f, 0.38f));
+            UIFactory.Stretch(warm.rectTransform);
+            warm.raycastTarget = false;
+            var warmGroup = warm.gameObject.AddComponent<CanvasGroup>();
+            warmGroup.alpha = 0f;
+
+            // 스피커 (북쪽 벽 위)
+            GameObject speakerBox = Box("Speaker", null, new Vector3(0f, 6.8f, 15.7f), new Vector3(0.7f, 0.45f, 0.2f), M("GateFrame"), false);
+            Light speakerLight = PointLight("SpeakerLight", new Vector3(0f, 6.8f, 15.3f), new Color(1f, 0.2f, 0.15f), 0f, 4f);
+            var speaker = speakerBox.AddComponent<LobbySpeaker>();
+            speaker.EditorSetup(speakerLight);
+
             Transform openSpawn = Marker("OpeningSpawn", rc + new Vector3(-1.3f, 0.5f, 0.9f), 180f);
             Transform returnSpawn = Marker("ReturnSpawn", new Vector3(0f, 0f, -3f), 0f);
             var opening = openRoom.gameObject.AddComponent<OpeningSequence>();
-            opening.EditorSetup(player, openSpawn, parts.ToArray());
+            opening.EditorSetup(player, openSpawn, parts.ToArray(), speaker,
+                blackGroup, topLid.rectTransform, bottomLid.rectTransform, warmGroup, hands.gameObject, ghost.gameObject);
 
             // 벽 변화
             BuildWallState();
+            BuildGraffitiWall();
+            BuildMemoryBoard();
 
             var lobby = new GameObject("LobbyController").AddComponent<LobbyController>();
             lobby.EditorSetup(player, returnSpawn, opening);
@@ -459,6 +544,57 @@ namespace MemoryLobby.EditorTools
 
             Light red = PointLight("RedLight", new Vector3(0f, 7f, 0f), new Color(1f, 0.1f, 0.05f), 0f, 35f);
             root.gameObject.AddComponent<WallStateController>().EditorSetup(cracks, glass, people, stains, red);
+        }
+
+        /// <summary>이전 회차의 낙서 6줄 (남쪽 벽 안쪽, 북쪽을 보는 사람이 읽음)</summary>
+        private static void BuildGraffitiWall()
+        {
+            var root = new GameObject("GraffitiWall").transform;
+            Vector3[] pos =
+            {
+                new Vector3(-6.5f, 1.3f, -15.75f), new Vector3(5.5f, 2.3f, -15.75f), new Vector3(-3.5f, 3.1f, -15.75f),
+                new Vector3(7.5f, 1.1f, -15.75f), new Vector3(-9f, 2.5f, -15.75f), new Vector3(3f, 3.6f, -15.75f),
+            };
+            float[] tilt = { -4f, 3f, -2f, 5f, -6f, 2f };
+            var texts = new TextMeshPro[pos.Length];
+            for (int i = 0; i < pos.Length; i++)
+            {
+                texts[i] = WorldText($"Line_{i + 1}", root, pos[i], Quaternion.Euler(0f, 180f, tilt[i]), "", 3.2f,
+                    new Color(0.3f, 0.2f, 0.2f, 0.8f), new Vector2(5f, 0.6f));
+                texts[i].fontStyle = FontStyles.Italic;
+            }
+            var look = new GameObject("LookPoint").AddComponent<LookTrigger>();
+            look.transform.SetParent(root, false);
+            look.transform.position = new Vector3(0f, 2.2f, -15.6f);
+            look.EditorSetup("", 9f);
+            root.gameObject.AddComponent<GraffitiWall>().EditorSetup(texts, look);
+        }
+
+        /// <summary>민의 쪽지 15칸 추억 보드 (동쪽 벽 남쪽 끝, 서쪽에서 동쪽을 보는 사람이 읽음)</summary>
+        private static void BuildMemoryBoard()
+        {
+            Quaternion face = Quaternion.Euler(0f, 90f, 0f);
+            GameObject board = Box("MemoryBoard", null, new Vector3(14.72f, 2.4f, -10f), new Vector3(0.1f, 2.8f, 4.4f), M("Cork"));
+            var root = new GameObject("MemoryBoardSlots").transform;
+
+            var texts = new TextMeshPro[15];
+            var papers = new Renderer[15];
+            for (int i = 0; i < 15; i++)
+            {
+                int col = i % 5;
+                int row = i / 5;
+                // 왼쪽(남쪽 끝)부터 1번
+                float z = -11.6f + col * 0.8f;
+                float y = 3.2f - row * 0.8f;
+                GameObject paper = Box($"Paper_{i + 1}", root, new Vector3(14.65f, y, z), new Vector3(0.02f, 0.6f, 0.7f), M("Paper"), false);
+                papers[i] = paper.GetComponent<Renderer>();
+                texts[i] = WorldText($"Slot_{i + 1}", root, new Vector3(14.62f, y, z), face, "?", 1.6f,
+                    new Color(0.2f, 0.15f, 0.12f), new Vector2(0.68f, 0.55f));
+            }
+            WorldText("Title", root, new Vector3(14.62f, 4.1f, -10f), face, "추억 보드", 3f, new Color(0.25f, 0.2f, 0.18f), new Vector2(4f, 0.5f));
+            TextMeshPro count = WorldText("Count", root, new Vector3(14.62f, 0.75f, -10f), face, "", 2f,
+                new Color(0.3f, 0.3f, 0.3f), new Vector2(4f, 0.4f));
+            board.AddComponent<MemoryBoard>().EditorSetup(texts, papers, count);
         }
 
         // ----- 던전 1~5 임시 공간 -----
@@ -848,6 +984,10 @@ namespace MemoryLobby.EditorTools
             MakeMat("Stain", new Color(0.05f, 0.04f, 0.04f));
             MakeMat("DevRed", new Color(0.85f, 0.15f, 0.15f), 0.6f);
             MakeMat("D6Floor", new Color(0.82f, 0.82f, 0.85f));
+            MakeMat("Skin", new Color(0.86f, 0.7f, 0.6f));
+            MakeMat("Callus", new Color(0.78f, 0.62f, 0.5f));
+            MakeMat("RedStain", new Color(0.45f, 0.07f, 0.06f));
+            MakeMat("Cork", new Color(0.62f, 0.48f, 0.33f));
         }
 
         private static Material M(string name)

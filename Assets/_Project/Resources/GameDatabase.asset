@@ -30,6 +30,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1019dad3f63c12648ab00ee55a7d019e, type: 2}
   - {fileID: 11400000, guid: 42dfa891fa6738544b5fabecf97d62f6, type: 2}
   - {fileID: 11400000, guid: 59e96944c9cfbca4ca06e0b45d5a7b57, type: 2}
+  notes:
+  - {fileID: 11400000, guid: 16607796216cab845b014970f154f4ad, type: 2}
+  - {fileID: 11400000, guid: 1543f94a865638d4c961a2194cc2ff57, type: 2}
+  - {fileID: 11400000, guid: fa41717edac9912489107bf85f45161e, type: 2}
+  - {fileID: 11400000, guid: 5dad7e5c7d867bf46a46a52e05bc0969, type: 2}
+  - {fileID: 11400000, guid: 1347942513a6c534cad37fe60c2b0a9b, type: 2}
+  - {fileID: 11400000, guid: d5ee10c2979463544b589c49e50ca94d, type: 2}
+  - {fileID: 11400000, guid: c9e67c56701bc0e419acab56332ed7de, type: 2}
+  - {fileID: 11400000, guid: 16c25ae292dddb544b6ed902f8be217c, type: 2}
+  - {fileID: 11400000, guid: 39ef55d1532ca35468d72215d3e6cc70, type: 2}
+  - {fileID: 11400000, guid: d4b1ef87f98eacb4d975f81a4f2f23ee, type: 2}
+  - {fileID: 11400000, guid: c7f20bf4f90dff34a9d148017208e6e4, type: 2}
+  - {fileID: 11400000, guid: 0604e0fd446440e48bebc50ed40dead4, type: 2}
+  - {fileID: 11400000, guid: e4e00ef4f15f5424dbe3e152c265d938, type: 2}
+  - {fileID: 11400000, guid: 8f2fabfa40ac6d548a3b5ceb95cb82e5, type: 2}
+  - {fileID: 11400000, guid: 3ce8d042b31587646ba4b1fbb71d4769, type: 2}
   recordSheetBase: "[ LOBBY \uAE30\uC5B5 \uC7AC\uAD6C\uC131 \uAE30\uB85D ]\n\n\uD53C\uD5D8\uC790
     \uBC88\uD638 : M-06\n\uC774\uB984        : (\uC5BC\uB8E9\uC73C\uB85C \uD310\uB3C5
     \uBD88\uAC00)\n\uC0C1\uD0DC        : \uC7A5\uAE30 \uAE30\uC5B5 6\uAC1C \uAD6C\uC5ED

@@ -21,11 +21,6 @@ namespace MemoryLobby
         [SerializeField] private Light redLight;
         [SerializeField, Range(0f, 5f)] private float redPerCover = 0.8f;
 
-        [Header("클리어 4개 이상일 때 들리는 스피커")]
-        [SerializeField] private bool speakerLineOnce = true;
-
-        private bool speakerPlayed;
-
         private void OnEnable()
         {
             GameEvents.DungeonCleared += OnProgress;
@@ -38,11 +33,7 @@ namespace MemoryLobby
             GameEvents.ArtifactChanged -= OnArtifact;
         }
 
-        private void Start()
-        {
-            Refresh();
-            PlaySpeakerLine();
-        }
+        private void Start() => Refresh();
 
         private void OnProgress(int dungeon) => Refresh();
         private void OnArtifact(int dungeon, ArtifactData artifact) => Refresh();
@@ -59,19 +50,6 @@ namespace MemoryLobby
             SetCount(silhouettes, clears >= 3 ? truth : 0);
             SetCount(stains, cover);
             if (redLight != null) redLight.intensity = cover * redPerCover;
-        }
-
-        private void PlaySpeakerLine()
-        {
-            if (speakerPlayed && speakerLineOnce) return;
-            int clears = GameSession.FragmentsFromDungeons;
-            if (clears < 4) return;
-            speakerPlayed = true;
-
-            int truth = GameSession.CountCarried(ArtifactType.Truth);
-            int cover = GameSession.CountCarried(ArtifactType.Cover);
-            string line = truth >= cover ? "...계속 진행해." : "...피험자 저항 감지.";
-            GameEvents.RaiseSubtitle($"(스피커) {line}", 3f);
         }
 
         private static void SetCount(GameObject[] objects, int count)

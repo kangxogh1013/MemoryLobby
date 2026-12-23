@@ -23,15 +23,23 @@ namespace MemoryLobby
         [Tooltip("마우스 감도 (이동량 1 픽셀당 회전 각도)")]
         [SerializeField, Range(0.01f, 1f)] private float mouseSensitivity = 0.12f;
         [SerializeField, Range(30f, 89f)] private float pitchLimit = 85f;
+        [Tooltip("잠금이 풀린 뒤 마우스 이동량을 버리는 프레임 수 (커서가 가운데로 돌아올 때 시점이 튀지 않게)")]
+        [SerializeField, Range(0, 10)] private int lookSettleFrames = 3;
+        [Tooltip("한 프레임에 받아들이는 최대 마우스 이동량 (픽셀)")]
+        [SerializeField, Range(20f, 500f)] private float maxLookDelta = 120f;
 
         private CharacterController controller;
         private float pitch;             // 위아래 각도 (음수 = 위)
         private float verticalVelocity;  // 중력 누적 속도
+        private int settleFrames;        // 남은 시점 무시 프레임
+        private bool wasBlocked;
 
         public float SpeedMultiplier { get; set; } = 1f;
         public float JumpMultiplier { get; set; } = 1f;
         public Transform CameraPivot => cameraPivot;
         public float Pitch => pitch;
+        public Vector3 Velocity => controller != null ? controller.velocity : Vector3.zero;
+        public bool IsGrounded => controller != null && controller.isGrounded;
 
         private void Awake()
         {
@@ -48,8 +56,14 @@ namespace MemoryLobby
         {
             if (GameInput.GameplayBlocked)
             {
+                wasBlocked = true;
                 ApplyGravityOnly();
                 return;
+            }
+            if (wasBlocked)
+            {
+                wasBlocked = false;
+                settleFrames = lookSettleFrames;
             }
             HandleLook();
             HandleMove();
@@ -57,7 +71,14 @@ namespace MemoryLobby
 
         private void HandleLook()
         {
-            Vector2 delta = GameInput.Look.ReadValue<Vector2>() * mouseSensitivity;
+            Vector2 raw = GameInput.Look.ReadValue<Vector2>();
+            if (settleFrames > 0)
+            {
+                settleFrames--;
+                return;
+            }
+            raw = Vector2.ClampMagnitude(raw, maxLookDelta);
+            Vector2 delta = raw * mouseSensitivity;
             transform.Rotate(0f, delta.x, 0f);
             pitch = Mathf.Clamp(pitch - delta.y, -pitchLimit, pitchLimit);
             cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);

@@ -37,6 +37,7 @@ namespace MemoryLobby.EditorTools
         [MenuItem("LOBBY/전체 생성 (데이터 + 씬)", priority = 0)]
         public static void BuildAll()
         {
+            EnableUrpPointShadows();
             if (!EditorUtility.DisplayDialog("기억 로비 생성",
                     "데이터 에셋과 씬 9개(Title, Lobby, D1~D6, Ending)를 새로 만듭니다.\n" +
                     "이미 있는 _Project 씬은 덮어써집니다. 진행할까요?", "생성", "취소"))
@@ -450,17 +451,15 @@ namespace MemoryLobby.EditorTools
 
             // 떡밥: 손 (카메라 앞, 손목 밴드 M-06, 굳은살과 붉은 얼룩)
             Transform pivot = player.CameraPivot;
-            var hands = new GameObject("OpeningHands").transform;
-            hands.SetParent(pivot, false);
-            hands.localPosition = new Vector3(0f, -0.2f, 0.5f);
-            hands.localRotation = Quaternion.Euler(-35f, 0f, 0f);
-            Box("Hand_L", hands, new Vector3(-0.11f, 0f, 0f), new Vector3(0.09f, 0.03f, 0.19f), M("Skin"), false);
-            Box("Hand_R", hands, new Vector3(0.11f, 0f, 0f), new Vector3(0.09f, 0.03f, 0.19f), M("Skin"), false);
-            Box("Callus_R", hands, new Vector3(0.11f, 0.017f, 0.04f), new Vector3(0.06f, 0.005f, 0.03f), M("Callus"), false);
-            Box("RedStain_R", hands, new Vector3(0.12f, 0.018f, -0.02f), new Vector3(0.05f, 0.005f, 0.05f), M("RedStain"), false);
-            Box("WristBand_L", hands, new Vector3(-0.11f, 0.005f, -0.11f), new Vector3(0.1f, 0.04f, 0.035f), M("Paper"), false);
-            TextMeshPro band = WorldText("WristBandText", hands, new Vector3(-0.11f, 0.03f, -0.11f), Quaternion.Euler(90f, 0f, 0f),
-                "M-06", 0.35f, Color.black, new Vector2(0.1f, 0.04f));
+            // 1인칭 손(CreatePlayer 가 만든 것)에 떡밥을 붙인다
+            FirstPersonHands hands = pivot.GetComponent<FirstPersonHands>();
+            Transform handR = pivot.Find("Hand_R");
+            Transform handL = pivot.Find("Hand_L");
+            Prim(PrimitiveType.Sphere, "Callus_R", handR, new Vector3(-0.012f, 0.016f, 0.035f), new Vector3(0.03f, 0.006f, 0.022f), M("Callus"), default, false, false);
+            Prim(PrimitiveType.Sphere, "RedStain_R", handR, new Vector3(0.015f, 0.017f, -0.01f), new Vector3(0.035f, 0.005f, 0.03f), M("RedStain"), default, false, false);
+            CylinderZ("WristBand_L", handL, new Vector3(0f, -0.004f, -0.085f), 0.028f, 0.037f, M("Paper"), false);
+            TextMeshPro band = WorldText("WristBandText", handL, new Vector3(0f, 0.034f, -0.085f), Quaternion.Euler(90f, 0f, 0f),
+                "M-06", 0.22f, Color.black, new Vector2(0.06f, 0.025f));
             band.fontStyle = FontStyles.Bold;
 
             // 화면 연출 (검은 화면, 눈꺼풀, 따뜻한 회상). HUD(10)보다 아래라서 자막은 위에 보인다.
@@ -493,7 +492,7 @@ namespace MemoryLobby.EditorTools
             Transform returnSpawn = Marker("ReturnSpawn", new Vector3(0f, 0f, -3f), 0f);
             var opening = openRoom.gameObject.AddComponent<OpeningSequence>();
             opening.EditorSetup(player, openSpawn, parts.ToArray(), speaker,
-                blackGroup, topLid.rectTransform, bottomLid.rectTransform, warmGroup, hands.gameObject, ghost.gameObject);
+                blackGroup, topLid.rectTransform, bottomLid.rectTransform, warmGroup, hands, ghost.gameObject);
 
             // 벽 변화
             BuildWallState();
@@ -932,6 +931,8 @@ namespace MemoryLobby.EditorTools
 
             fpc.EditorSetup(pivot);
             go.AddComponent<PlayerInteractor>().EditorSetup(cam);
+            pivot.gameObject.AddComponent<CameraShake>();
+            BuildHands(pivot, fpc, out _, out _, out _);
             return fpc;
         }
 

@@ -21,6 +21,12 @@ namespace MemoryLobby
         [SerializeField] private TextMeshProUGUI[] buyLabels;
         [SerializeField] private Button closeButton;
 
+        [Header("무기 (오른쪽 칸)")]
+        [SerializeField] private TextMeshProUGUI[] weaponNames;
+        [SerializeField] private TextMeshProUGUI[] weaponInfos;
+        [SerializeField] private Button[] weaponButtons;
+        [SerializeField] private TextMeshProUGUI[] weaponLabels;
+
         private bool open;
         private int openedFrame;
 
@@ -35,6 +41,11 @@ namespace MemoryLobby
             {
                 int captured = i; // 람다 캡처는 Awake 에서 한 번만
                 if (buyButtons[i] != null) buyButtons[i].onClick.AddListener(() => Buy(captured));
+            }
+            for (int i = 0; i < weaponButtons.Length; i++)
+            {
+                int captured = i;
+                if (weaponButtons[i] != null) weaponButtons[i].onClick.AddListener(() => BuyWeapon(captured));
             }
         }
 
@@ -81,6 +92,12 @@ namespace MemoryLobby
             Refresh();
         }
 
+        private void BuyWeapon(int index)
+        {
+            manager.TryBuyWeapon(index);
+            Refresh();
+        }
+
         private void RefreshIfOpen()
         {
             if (open) Refresh();
@@ -106,6 +123,16 @@ namespace MemoryLobby
                 buyButtons[i].interactable = can;
                 if (!maxed && reason == "버닝 필요") buyLabels[i].text = "버닝 필요";
             }
+
+            for (int i = 0; i < cfg.Weapons.Length && i < weaponNames.Length; i++)
+            {
+                EggWeaponDef w = cfg.Weapons[i];
+                bool has = manager.HasWeapon(i);
+                weaponNames[i].text = w.name;
+                weaponInfos[i].text = $"{w.description}\n<color=#ffd166>클릭 대미지 x{w.damageMultiplier:0.#}</color>";
+                weaponLabels[i].text = has ? (manager.EquippedWeapon == i ? "장착 중" : "보유") : $"{BigNumber.Format(w.price)}원";
+                weaponButtons[i].interactable = manager.CanBuyWeapon(i, out _);
+            }
         }
 
         /// <summary>현재 효과 수치 문구</summary>
@@ -128,8 +155,13 @@ namespace MemoryLobby
 
 #if UNITY_EDITOR
         public void EditorSetup(EggClickerManager owner, GameObject root, TextMeshProUGUI money, TextMeshProUGUI[] names,
-            TextMeshProUGUI[] infos, Button[] buttons, TextMeshProUGUI[] labels, Button close)
+            TextMeshProUGUI[] infos, Button[] buttons, TextMeshProUGUI[] labels, Button close,
+            TextMeshProUGUI[] wNames, TextMeshProUGUI[] wInfos, Button[] wButtons, TextMeshProUGUI[] wLabels)
         {
+            weaponNames = wNames;
+            weaponInfos = wInfos;
+            weaponButtons = wButtons;
+            weaponLabels = wLabels;
             manager = owner;
             panel = root;
             moneyText = money;

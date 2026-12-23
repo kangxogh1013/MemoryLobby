@@ -23,8 +23,8 @@ namespace MemoryLobby
         [SerializeField] private RectTransform topLid;
         [SerializeField] private RectTransform bottomLid;
         [SerializeField] private CanvasGroup warmFlash;
-        [Tooltip("카메라 앞에 잠깐 보이는 손 (손목 밴드, 붉은 얼룩 포함)")]
-        [SerializeField] private GameObject hands;
+        [Tooltip("플레이어 1인칭 손 (손목 밴드, 붉은 얼룩 포함). 컷 4에서 눈앞으로 들어 올린다")]
+        [SerializeField] private FirstPersonHands hands;
         [Tooltip("방이 넓어지기 직전 0.5초 보이는 벽 너머 실루엣")]
         [SerializeField] private GameObject ghostGlass;
 
@@ -37,7 +37,7 @@ namespace MemoryLobby
         public void Play()
         {
             if (openingSpawn != null) player.Teleport(openingSpawn.position, openingSpawn.eulerAngles.y);
-            if (hands != null) hands.SetActive(false);
+            if (hands != null) hands.SetVisible(false);
             if (ghostGlass != null) ghostGlass.SetActive(false);
             SetGroup(warmFlash, 0f);
             SetGroup(blackScreen, 1f);
@@ -50,7 +50,11 @@ namespace MemoryLobby
         {
             foreach (Transform part in roomParts)
                 if (part != null) part.gameObject.SetActive(false);
-            if (hands != null) hands.SetActive(false);
+            if (hands != null)
+            {
+                hands.SetVisible(true);
+                hands.SetPose(FirstPersonHands.Pose.Idle);
+            }
             if (ghostGlass != null) ghostGlass.SetActive(false);
             SetGroup(blackScreen, 0f);
             SetGroup(warmFlash, 0f);
@@ -61,7 +65,7 @@ namespace MemoryLobby
 
         private IEnumerator Run()
         {
-            GameInput.PushBlock();
+            GameInput.PushCinematic(); // 연출 중: 시점, 이동, 상호작용 잠금 (커서는 잠근 채)
             player.SetPitch(-75f);
 
             // 컷 1. 검은 화면, 먼 목소리
@@ -85,24 +89,28 @@ namespace MemoryLobby
             yield return Wait(2.6f);
 
             // 컷 4. 손을 본다 (밴드 M-06, 굳은살, 붉은 얼룩)
-            if (hands != null) hands.SetActive(true);
-            yield return LookTo(0f, 55f, 1.2f);
+            if (hands != null)
+            {
+                hands.SetVisible(true);
+                hands.SetPose(FirstPersonHands.Pose.Inspect);
+            }
+            yield return LookTo(0f, 25f, 1.2f);
             yield return Wait(0.6f);
             GameEvents.RaiseSubtitle("연구자 손이 아닌데... 이건, 녹인가.", 3.2f);
             yield return Wait(3.6f);
-            yield return LookTo(55f, 0f, 1f);
-            if (hands != null) hands.SetActive(false);
+            yield return LookTo(25f, 0f, 1f);
+            if (hands != null) hands.SetPose(FirstPersonHands.Pose.Idle);
 
-            // 컷 5~6. 작은 방 탐색 (벽의 글씨는 LookTrigger 가 따로 처리)
-            GameInput.PopBlock();
+            // 컷 5~6. 작은 방 탐색: 기록지를 볼 때만 움직일 수 있다
+            GameInput.PopCinematic();
             GameEvents.RaiseToast("책상 위의 기록지를 확인하자. (E)");
             waitingForRecord = true;
             GameEvents.RecordSheetClosed += OnRecordClosed;
             while (waitingForRecord) yield return null;
             GameEvents.RecordSheetClosed -= OnRecordClosed;
 
-            // 컷 8. 독백
-            GameInput.PushBlock();
+            // 컷 8. 독백 (다시 잠금)
+            GameInput.PushCinematic();
             GameEvents.RaiseSubtitle("LOBBY... 내가 만든 장치.", 2.6f);
             yield return Wait(3f);
             GameEvents.RaiseSubtitle("민은... 깨어나지 못했지.", 2.6f);
@@ -126,7 +134,7 @@ namespace MemoryLobby
 
             // 컷 11. 방이 넓어진다
             yield return ExpandRoom();
-            GameInput.PopBlock();
+            GameInput.PopCinematic();
 
             GameSaveData data = GameSession.Data;
             data.openingSeen = true;
@@ -237,7 +245,7 @@ namespace MemoryLobby
 
 #if UNITY_EDITOR
         public void EditorSetup(FirstPersonController p, Transform spawn, Transform[] parts, LobbySpeaker lobbySpeaker,
-            CanvasGroup black, RectTransform top, RectTransform bottom, CanvasGroup warm, GameObject handsObject, GameObject ghost)
+            CanvasGroup black, RectTransform top, RectTransform bottom, CanvasGroup warm, FirstPersonHands handsObject, GameObject ghost)
         {
             player = p;
             openingSpawn = spawn;

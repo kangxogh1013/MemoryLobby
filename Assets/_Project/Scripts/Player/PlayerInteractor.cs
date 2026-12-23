@@ -38,7 +38,9 @@ namespace MemoryLobby
             if (current is MonoBehaviour mb && mb == null) current = null;
 
             bool usable = current != null && current.CanInteract;
-            SetPrompt(usable ? current.Prompt : null);
+            // 잠긴 벽 문은 열 수 없어도 "누적 대미지가 필요하다" 같은 안내를 보여 준다
+            bool hint = !usable && current is RisingDoor;
+            SetPrompt(usable || hint ? current.Prompt : null);
 
             // UI 를 닫은 E 가 같은 프레임에 다시 상호작용을 일으키지 않게 한다
             if (usable && !GameInput.JustUnblocked && GameInput.Interact.WasPressedThisFrame())

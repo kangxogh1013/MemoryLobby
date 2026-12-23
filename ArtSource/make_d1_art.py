@@ -435,10 +435,140 @@ def ui():
     save(s, "Signs", "SG_D1_Board")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--v2" not in sys.argv:
     figma_wall = sys.argv[1] if len(sys.argv) > 1 else None
     textures(figma_wall)
     workers()
     icons()
     ui()
     print("done")
+
+
+# ---------------------------------------------------------------------------
+# v2: 금 간 알 단계 텍스처 (1024, 구 UV 1:1), 무기 아이콘, 단축 슬롯
+# ---------------------------------------------------------------------------
+
+def egg_base(c, size):
+    rect(c, 0, 0, size, size, hx("#FBF2DC"))
+    rnd = Rng(777)
+    for _ in range(420):
+        sz = 4 + rnd() * 14
+        x, y = rnd() * size, rnd() * size
+        col = "#E6D3A8" if rnd() < 0.5 else "#D8BF8C"
+        ell(c, x, y, sz, sz * (0.7 + rnd() * 0.5), hx(col, 0.5 + rnd() * 0.5))
+
+
+def crack_path(rnd, x, y, ang, length, step):
+    pts = [(x, y)]
+    travelled = 0.0
+    while travelled < length:
+        ang += (rnd() - 0.5) * 1.1          # 지그재그
+        s = step * (0.6 + rnd() * 0.8)
+        x += math.cos(ang) * s
+        y += math.sin(ang) * s
+        pts.append((x, y))
+        travelled += s
+    return pts
+
+
+def draw_crack(c, pts, width, size):
+    # 가로로 이어지는 텍스처라 좌우로 한 번씩 더 그린다
+    for dx in (-size, 0, size):
+        # 1) 갈라진 틈의 그림자
+        c.set_line_join(cairo.LINE_JOIN_MITER)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgba(*hx("#3A2716", 0.95))
+        c.set_line_width(width)
+        c.move_to(pts[0][0] + dx, pts[0][1])
+        for p in pts[1:]:
+            c.line_to(p[0] + dx, p[1])
+        c.stroke()
+        # 2) 위쪽 가장자리 밝은 선 (껍질 두께)
+        c.set_source_rgba(1, 0.98, 0.92, 0.55)
+        c.set_line_width(max(1.0, width * 0.3))
+        c.move_to(pts[0][0] + dx + 1.5, pts[0][1] - 1.5)
+        for p in pts[1:]:
+            c.line_to(p[0] + dx + 1.5, p[1] - 1.5)
+        c.stroke()
+
+
+def egg_crack_textures():
+    size = 1024
+    # 단계마다 같은 금 위에 더 그린다 (단계 2 는 단계 1 금을 포함)
+    seeds = [101, 202, 303]
+    per_stage = [3, 6, 10]
+    for stage in range(4):
+        s, c = surface(size, size)
+        egg_base(c, size)
+        for k in range(stage):
+            rnd = Rng(seeds[k])
+            for n in range(per_stage[k]):
+                # 구의 옆면(위도 25~80%) 에서 시작, 위아래로 갈라진다
+                x = rnd() * size
+                y = size * (0.3 + rnd() * 0.45)
+                ang = (rnd() * 2 - 1) * math.pi
+                main = crack_path(rnd, x, y, ang, 160 + rnd() * 220 + k * 60, 18)
+                draw_crack(c, main, 5 + k * 1.5, size)
+                # 가지
+                for b in range(2 + k * 2):
+                    i = int(rnd() * (len(main) - 1))
+                    bx, by = main[i]
+                    br = crack_path(rnd, bx, by, ang + (rnd() - 0.5) * 2.4, 50 + rnd() * 90, 12)
+                    draw_crack(c, br, 3 + k, size)
+            if k == 2:
+                # 마지막 단계: 껍질 조각이 떨어져 나간 구멍 (안쪽이 어둡다)
+                for h in range(6):
+                    cx, cy = rnd() * size, size * (0.35 + rnd() * 0.4)
+                    r = 18 + rnd() * 26
+                    pts = []
+                    for a in range(9):
+                        t = a / 9 * 2 * math.pi
+                        rr = r * (0.6 + rnd() * 0.6)
+                        pts.append((cx + math.cos(t) * rr, cy + math.sin(t) * rr * 0.8))
+                    poly(c, pts, hx("#2A1A0E"))
+                    inner = [(cx + (px - cx) * 0.6, cy + (py - cy) * 0.6) for px, py in pts]
+                    poly(c, inner, hx("#120B05"))
+        save(s, "Textures", f"T_D1_Egg_{stage}")
+
+
+def weapon_icons():
+    bg, frame = hx("#2B2118"), hx("#D9A441")
+    for idx, n in enumerate(["Driver", "Pickaxe", "Drill"]):
+        s, c = surface(128, 128)
+        rect(c, 4, 4, 120, 120, frame, 22)
+        rect(c, 10, 10, 108, 108, bg, 18)
+        if n == "Driver":
+            rot_rect(c, 48, 80, 22, 50, 45, hx("#F4D03F"), 8)
+            rot_rect(c, 50, 78, 8, 46, 45, hx("#2B2B2B"), 3)
+            rot_rect(c, 80, 48, 7, 52, 45, hx("#C9CED3"), 2)
+            rot_rect(c, 98, 30, 10, 6, 45, hx("#9BA3AA"), 1)
+        elif n == "Pickaxe":
+            rot_rect(c, 60, 70, 10, 84, 35, hx("#9A7146"), 4)
+            c.save()
+            c.set_source_rgba(*hx("#C9CED3"))
+            c.set_line_width(13)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.arc(78, 62, 40, math.radians(205), math.radians(330))
+            c.stroke()
+            c.restore()
+        elif n == "Drill":
+            rect(c, 26, 42, 60, 30, hx("#E67E22"), 8)
+            rect(c, 40, 66, 20, 34, hx("#2B2B2B"), 5)
+            rect(c, 30, 96, 40, 14, hx("#3D3D3D"), 4)
+            rect(c, 84, 50, 12, 14, hx("#7C858C"), 3)
+            poly(c, [(96, 51), (116, 57), (96, 63)], hx("#C9CED3"))
+        save(s, "Icons", f"I_D1_W{idx}_{n}")
+
+
+def slot_frame():
+    s, c = surface(96, 96)
+    rect(c, 0, 0, 96, 96, hx("#F3E6C8"), 16)
+    rect(c, 5, 5, 86, 86, hx("#1E1712", 0.85), 12)
+    save(s, "UI", "UI_D1_Slot")
+
+
+if __name__ == "__main__" and "--v2" in sys.argv:
+    egg_crack_textures()
+    weapon_icons()
+    slot_frame()
+    print("v2 done")

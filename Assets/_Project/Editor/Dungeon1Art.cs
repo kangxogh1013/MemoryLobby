@@ -23,6 +23,7 @@ namespace MemoryLobby.EditorTools
             ("UI/UI_D1_Row.png", new Vector4(16, 16, 16, 16)),
             ("UI/UI_D1_HpFrame.png", new Vector4(20, 20, 20, 20)),
             ("UI/UI_D1_HpFill.png", new Vector4(10, 10, 10, 10)),
+            ("UI/UI_D1_Slot.png", new Vector4(20, 20, 20, 20)),
         };
 
         [MenuItem("LOBBY/2. 던전 1 아트 가져오기 설정", priority = 30)]

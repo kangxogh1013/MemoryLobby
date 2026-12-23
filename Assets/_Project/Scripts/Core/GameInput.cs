@@ -17,14 +17,22 @@ namespace MemoryLobby
         public static InputAction Attack { get; private set; }    // 좌클릭
         public static InputAction Tab { get; private set; }       // Tab
         public static InputAction Pause { get; private set; }     // Esc
+        public static InputAction Inventory { get; private set; } // I
+        public static InputAction Slot1 { get; private set; }     // 1
+        public static InputAction Slot2 { get; private set; }     // 2
+        public static InputAction Slot3 { get; private set; }     // 3
 
         private static bool initialized;
-        private static int blockCount;   // 플레이 입력을 막고 있는 UI 개수
+        private static int blockCount;      // 플레이 입력을 막고 있는 UI 개수 (커서를 풀어 준다)
+        private static int cinematicCount;  // 연출 중 입력 잠금 (커서는 잠근 채로 둔다)
 
         /// <summary>타이틀, 엔딩처럼 커서가 항상 보여야 하는 씬에서 true</summary>
         public static bool CursorAlwaysFree { get; set; }
 
-        public static bool GameplayBlocked => blockCount > 0;
+        public static bool GameplayBlocked => blockCount > 0 || cinematicCount > 0;
+
+        /// <summary>연출 중인지 (UI 창이 아니라 컷신 때문에 잠긴 상태)</summary>
+        public static bool InCinematic => cinematicCount > 0;
 
         /// <summary>
         /// 마지막으로 입력 차단이 모두 풀린 프레임. UI 를 닫은 키(E)가 같은 프레임에
@@ -52,6 +60,10 @@ namespace MemoryLobby
             Attack = new InputAction("Attack", InputActionType.Button, "<Mouse>/leftButton");
             Tab = new InputAction("Tab", InputActionType.Button, "<Keyboard>/tab");
             Pause = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
+            Inventory = new InputAction("Inventory", InputActionType.Button, "<Keyboard>/i");
+            Slot1 = new InputAction("Slot1", InputActionType.Button, "<Keyboard>/1");
+            Slot2 = new InputAction("Slot2", InputActionType.Button, "<Keyboard>/2");
+            Slot3 = new InputAction("Slot3", InputActionType.Button, "<Keyboard>/3");
 
             Move.Enable();
             Look.Enable();
@@ -61,6 +73,27 @@ namespace MemoryLobby
             Attack.Enable();
             Tab.Enable();
             Pause.Enable();
+            Inventory.Enable();
+            Slot1.Enable();
+            Slot2.Enable();
+            Slot3.Enable();
+        }
+
+        /// <summary>
+        /// 연출용 입력 잠금. 시점, 이동, 상호작용을 막지만 커서는 잠근 채로 둬서
+        /// 잠금이 풀릴 때 커서가 화면 가운데로 돌아오며 시점이 튀는 일이 없다.
+        /// </summary>
+        public static void PushCinematic()
+        {
+            cinematicCount++;
+            RefreshCursor();
+        }
+
+        public static void PopCinematic()
+        {
+            cinematicCount = Mathf.Max(0, cinematicCount - 1);
+            if (!GameplayBlocked) UnblockedFrame = Time.frameCount;
+            RefreshCursor();
         }
 
         public static void PushBlock()
@@ -72,7 +105,7 @@ namespace MemoryLobby
         public static void PopBlock()
         {
             blockCount = Mathf.Max(0, blockCount - 1);
-            if (blockCount == 0) UnblockedFrame = Time.frameCount;
+            if (!GameplayBlocked) UnblockedFrame = Time.frameCount;
             RefreshCursor();
         }
 
@@ -80,6 +113,7 @@ namespace MemoryLobby
         public static void ResetBlocks()
         {
             blockCount = 0;
+            cinematicCount = 0;
             RefreshCursor();
         }
 
@@ -103,9 +137,15 @@ namespace MemoryLobby
                 Attack?.Dispose();
                 Tab?.Dispose();
                 Pause?.Dispose();
+                Inventory?.Dispose();
+                Slot1?.Dispose();
+                Slot2?.Dispose();
+                Slot3?.Dispose();
             }
             initialized = false;
             blockCount = 0;
+            cinematicCount = 0;
+            UnblockedFrame = -1;
             CursorAlwaysFree = false;
         }
     }

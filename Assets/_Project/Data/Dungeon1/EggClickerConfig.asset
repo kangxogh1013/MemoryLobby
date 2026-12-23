@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EggClickerConfig
   m_EditorClassIdentifier: Assembly-CSharp::MemoryLobby.EggClickerConfig
   eggMaxHp: 100000000
-  hitRange: 40
+  hitRange: 6
   baseClickDamage: 1
   damageGrowth: 1.6
   baseAttackRate: 3
@@ -149,3 +149,18 @@ MonoBehaviour:
     basePrice: 40000000
     dps: 525000
     color: {r: 0.85, g: 0.46750003, b: 0.65875, a: 1}
+  weapons:
+  - name: "\uB4DC\uB77C\uC774\uBC84"
+    description: "\uC791\uC9C0\uB9CC \uAECD\uC9C8 \uD2C8\uC744 \uC815\uD655\uD788
+      \uCC0C\uB978\uB2E4"
+    price: 300
+    damageMultiplier: 1.5
+  - name: "\uACE1\uAD2D\uC774"
+    description: "\uAD11\uC0B0\uC5D0\uC11C \uC4F0\uB358 \uAC83. \uC190\uC5D0 \uC775\uC740
+      \uBB34\uAC8C\uB2E4"
+    price: 30000
+    damageMultiplier: 2.5
+  - name: "\uB4DC\uB9B4"
+    description: "\uAECD\uC9C8\uC744 \uB6AB\uACE0 \uB4E4\uC5B4\uAC04\uB2E4"
+    price: 1500000
+    damageMultiplier: 4
